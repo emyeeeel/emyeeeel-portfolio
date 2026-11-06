@@ -574,7 +574,7 @@ const projects = [
     category: "applications",
     // Also listed under these filters (the card shows only the primary).
     alsoIn: ["data-reporting"],
-    tags: ["React", "Vite", "E-commerce", "Brand system", "Role-based access", "Data modeling", "Supabase-ready"],
+    tags: ["React", "Vite", "E-commerce", "Brand system", "Role-based access", "Data modeling", "Supabase"],
     // Feeds the hero figures strip (highlights.js).
     sector: "Agriculture & food trading",
     // Made for a real organization: a prospective client, RCL Egg Trading.
@@ -582,7 +582,7 @@ const projects = [
     // all demo data is fictional: state nothing about RCL itself as fact.
     realWorld: true,
     featured: false,
-    stage: "Working app · Supabase backend next",
+    stage: "Working app · Launch next",
     stageKind: "build",
     highlights: [
       { value: "Shop + 6 modules", label: "On one data layer" },
@@ -595,7 +595,7 @@ const projects = [
     glance: {
       problem: "Every part of the business kept its own spreadsheet.",
       built: "An online shop and a back office for the farm, stock, sales, deliveries, payroll and books.",
-      result: "A working shop and back office in demo mode, built to switch to Supabase.",
+      result: "A working shop and back office on one Supabase backend, ready for launch.",
     },
     subtitle:
       "An online shop and back office for an egg supplier in Cebu.",
@@ -604,12 +604,12 @@ const projects = [
     icon: "/assets/rcl-egg-trading/rcl-egg-trading_logo_icon.png",
     facts: {
       role: "Software Developer",
-      stack: "React 19 · Vite · React Router 7 · Recharts · Local demo data (Supabase-ready)",
+      stack: "React 19 · Vite · React Router 7 · Supabase · Recharts",
       timeline: "2026, Cebu",
-      stage: "Working app · Supabase backend next",
+      stage: "Working app · Launch next",
     },
     overview:
-      "An egg supplier keeps its operations across spreadsheets and paper. I scoped and built two connected apps on one data layer: a public online shop where households and businesses order graded, dated eggs, and a back office that runs the rest, from each flock's daily collection to the receipt, the delivery and the books. For the shop, I first wrote a brand platform and design direction from the company's Logo Guide, then rebuilt the site from an approved mockup. It runs in demo mode on fictional data; the Supabase backend is designed for but not yet connected.",
+      "An egg supplier keeps its operations across spreadsheets and paper. I scoped and built two connected apps on one data layer: a public online shop where households and businesses order graded, dated eggs, and a back office that runs the rest, from each flock's daily collection to the receipt, the delivery and the books. For the shop, I first wrote a brand platform and design direction from the company's Logo Guide, then rebuilt the site from an approved mockup. Both run on one Supabase backend, with fictional data until launch.",
     problem:
       "Collections, stock, sales, deliveries, staff and accounts were tracked in separate spreadsheets and on paper. There was no single source of truth, no way to see which trays would expire first, and no way to give staff access to only the records relevant to their work.",
     users:
@@ -621,9 +621,9 @@ const projects = [
         "Rebuilt the public site from an approved Home mockup: Logo Guide shapes extracted as vectors, shared black photo covers and grade \"sleeve\" product cards",
         "Built the online shop: catalog, cart, four-step checkout with delivery slots, order tracking, customer accounts, standing orders and wholesale quotes",
         "Built the back office in React 19 and Vite: farm, inventory, sales, logistics, HR and payroll, and accounting, with a dashboard across them",
-        "Put both apps behind one async data API, its storage picked by an environment variable: the local demo adapter is built, the Supabase one comes next",
+        "Put both apps behind one data API on Supabase (Postgres with row-level security), with a local adapter that runs the whole app offline for testing",
         "Turned each grade of a day's collection into a stock batch with its own best-before; online and back-office orders both sell from it first-expiring first",
-        "Generated a deterministic 90-day demo history, with a check that the records shown in this case study never change",
+        "Generated a deterministic 90-day trading history for testing, with a check that the records shown in this case study never change",
         "Built semi-monthly payroll, official receipts and BIR reference reports as reference versions for the business's accountant to check",
         "Split the shop and the back office into separate bundles and removed layout shift on phones",
       ],
@@ -659,31 +659,36 @@ const projects = [
         },
       },
       {
-        title: "One data API, two back ends",
-        body: "Every screen, in the shop and the back office, calls the same data API. An environment variable picks the storage behind it: the local demo adapter today, Supabase once the backend is connected. The screens never know which one they use.",
+        title: "One data API, two sources",
+        body: "Every screen, in the shop and the back office, calls the same data API. Behind it sits Supabase, with row-level security deciding what each role can read; a local adapter runs the same app offline for testing. The screens never know which one they use.",
         payoff: "Swap the storage, not the screens.",
-        // the adapter choice in src/data/client.js, quotes normalised
         visual: {
-          kind: "code",
-          file: "src/data/client.js",
-          lines: [
-            "async function loadAdapter() {",
-            "  if (DATA_SOURCE === \"local\")",
-            "    return import(\"./adapters/local/index.js\");",
-            "  // next: the Supabase adapter",
-            "}",
+          kind: "rows",
+          title: "data API · one call, two sources",
+          rows: [
+            ["shop + back office", "same API calls"],
+            ["supabase", "Postgres, row-level security"],
+            ["local", "offline, for testing"],
+            ["switch", "one environment variable"],
           ],
+          summary: "the screens never change",
         },
       },
       {
-        title: "Drawn from the Logo Guide, not redrawn",
+        title: "Shapes from the Logo Guide",
         body: "Rather than redraw the company's doodles, I extracted the Logo Guide's shapes as vectors and set them at the edges of bold colour fields, never behind prices or text. Stock photos stand in until the business has its own, never captioned as its farm or people, and no photo repeats on a page.",
         payoff: "The site looks like the packaging.",
-        // the rebuilt Home, from the approved mockup
+        // the shapes as extracted from the guide's pattern page
         visual: {
-          kind: "image",
-          src: "/assets/rcl-egg-trading/built-home.webp",
-          alt: "The redesigned Home page: \"A sunny state of mind.\" in blue on an eggshell field beside a large glossy yolk, with Shop for home and Order for your business buttons and Logo Guide shapes at the edges",
+          kind: "rows",
+          title: "logo guide · shapes as vectors",
+          rows: [
+            ["loop squiggle", "loop.svg"],
+            ["fried egg", "fried-egg.svg"],
+            ["leaf flick", "leaf.svg"],
+            ["arch cluster", "arches.svg"],
+          ],
+          summary: "8 shapes, extracted, not redrawn",
         },
       },
       {
@@ -700,7 +705,7 @@ const projects = [
     evidence: [
       {
         kind: "implemented",
-        text: "A working online shop and back office in React 19 and Vite: six modules, six demo staff roles and demo customer accounts, on fictional data stored in the browser.",
+        text: "A working online shop and back office in React 19 and Vite: six modules, six staff roles and customer accounts, on Supabase with fictional data until launch.",
       },
       {
         kind: "implemented",
@@ -723,7 +728,7 @@ const projects = [
     evidenceNote:
       "All three use a model supplier sized like the app's own simulated 90-day history (about 47 trays collected and 43 sold a day; 47% Grade AA, 39% A and 14% B) and no RCL sales figures. The minutes are assumptions, not timings. They show what the app makes possible; only real orders after launch can show what it achieves.",
     limitations:
-      "It isn't live for customers yet: it runs in local demo mode on fictional data, and the Supabase backend is designed for but not yet connected. Business details such as delivery zones, fees and prices are placeholders marked \"To confirm\" until the business supplies them. Payroll, tax and receipt features are reference versions for its accountant to check, not certified software, and stock photos stand in until it has its own photography.",
+      "It isn't live for customers yet: it runs on fictional data until launch. Business details such as delivery zones, fees and prices are placeholders marked \"To confirm\" until the business supplies them. Payroll, tax and receipt features are reference versions for its accountant to check, not certified software, and stock photos stand in until it has its own photography.",
     story: {
       kpis: [
         { value: "2", label: "Connected apps, an online shop and a back office" },
@@ -737,11 +742,11 @@ const projects = [
       ownership: {
         summary: "Solo, from the brand to the books.",
         phases: [
-          { label: "Brand platform", mine: true, text: "Facts kept apart from drafts" },
-          { label: "Design direction", mine: true, text: "Home mockup, v1 to v3.2" },
-          { label: "Data API", mine: true, text: "Local now, Supabase next" },
-          { label: "Online shop", mine: true, text: "Cart, checkout, tracking" },
-          { label: "Back office", mine: true, text: "6 modules, 6 roles" },
+          { label: "Brand platform", mine: true, text: "Voice, story and proof" },
+          { label: "Design direction", mine: true, text: "Mockups before code" },
+          { label: "Data layer", mine: true, text: "Supabase behind one API" },
+          { label: "Online shop", mine: true, text: "Cart to delivery tracking" },
+          { label: "Back office", mine: true, text: "Six modules, six roles" },
         ],
       },
       flow: {
@@ -770,7 +775,7 @@ const projects = [
         font: "Poppins, sans-serif",
         kicker: "Egg supplier · online shop and back office",
         logo: { src: "/assets/rcl-egg-trading/rcl-egg-trading_logo.png", alt: "RCL Egg Trading", wide: true },
-        tagline: "Every tray accounted for.",
+        tagline: "From hen to home,\nevery tray accounted for.",
         accent: ["accounted", "for"],
         image: {
           src: "/assets/rcl-egg-trading/cover-trays.webp",
@@ -825,9 +830,9 @@ const projects = [
           },
           {
             value: "1",
-            unit: "order record",
-            title: "One order, every channel",
-            text: "Online, walk-in and standing orders draw on the same batches, oldest first, so the shop only sells what's on the rack.",
+            unit: "shared stock",
+            title: "Sold once, never twice",
+            text: "Online, walk-in and standing orders draw from the same dated batches, oldest first, so a tray sold at the counter leaves the website at once.",
           },
           {
             value: "₱5",
@@ -837,10 +842,10 @@ const projects = [
           },
         ],
       },
-      // 04–05: the journey in two parts, the customer's side in the shop
-      // and the back office behind it, on the app's fictional demo data. The
-      // back-office steps show the protected demo records (Flock Beta, the
-      // Egg Stock table, the Sunrise Hotel Group order and receipt).
+      // 04–05: the journey in two parts, the customer's side and the back
+      // office behind it, each screen on the device it's used on. The
+      // back-office steps show the protected records (Flock Beta, the Egg
+      // Stock table, the Sunrise Hotel Group order and receipt).
       journey: [
         {
           label: "the customer's side",
@@ -854,15 +859,16 @@ const projects = [
           },
           title: "From the shop to the door.",
           titleAccent: ["door"],
-          intro: "A household or a business orders online: pick a grade, choose a delivery time, follow the order, then come back for the next one.",
+          intro: "A household or a business orders on whatever screen is at hand: pick a grade on a laptop, check out and track it on a phone, reorder from a tablet.",
           steps: [
             {
               label: "Shop",
               title: "Grade cards like the packaging",
               text: "Each grade gets its own colour sleeve, its best-before and a from-price per tray with VAT included.",
-              image: "/assets/rcl-egg-trading/journey-shop.webp",
-              alt: "The shop's three grade cards: Grade AA on yolk yellow, Grade A on orange and Grade B on green, each with its best-before, a demo price per tray and an Add tray button",
-              fit: "screen",
+              image: "/assets/rcl-egg-trading/mock-laptop-shop.webp",
+              alt: "A laptop showing the shop's three grade cards, AA on yolk yellow, A on orange and B on green, each with its best-before and a price per tray",
+              fit: "mockup",
+              place: { width: "min(104%, max(340px, 42vw))", left: "auto", top: "auto", right: "-2%", bottom: "-2%" },
               tile: "wide",
               tint: "#FEF4C0",
               chip: { label: "Best before, Grade AA", value: "21 days" },
@@ -870,10 +876,11 @@ const projects = [
             {
               label: "Check out",
               title: "A delivery time they choose",
-              text: "Contact, delivery, payment, review. Zones, fees and slots are placeholders marked To confirm, and no money moves in the demo.",
-              image: "/assets/rcl-egg-trading/journey-checkout.webp",
-              alt: "The checkout's delivery step: an address in Mandaue City, a delivery zone marked To confirm, and morning and afternoon delivery slots with the first one chosen",
-              fit: "screen",
+              text: "Contact, delivery, payment, review, built for a phone first. The address is checked against the delivery zones before slots appear.",
+              image: "/assets/rcl-egg-trading/mock-phone-checkout.webp",
+              alt: "A phone showing the checkout's delivery step: an address in Mandaue City, its delivery zone and morning and afternoon slots with the first one chosen",
+              fit: "mockup",
+              place: { width: "min(56%, max(180px, 15vw))", left: "50%", top: "0", transform: "translateX(-50%)" },
               tint: "#D6E8FF",
               chip: { label: "Checkout", value: "4 steps" },
             },
@@ -881,9 +888,10 @@ const projects = [
               label: "Track",
               title: "A status page for every order",
               text: "The order gets a timeline from received to delivered, and anyone can track it with the order number and phone.",
-              image: "/assets/rcl-egg-trading/journey-order.webp",
-              alt: "The order received page for a demo guest order: \"Thank you, Ana! Your eggs are A-OK.\", the delivery slot, cash on delivery, the order status timeline and the items with VAT",
-              fit: "screen",
+              image: "/assets/rcl-egg-trading/mock-phone-order.webp",
+              alt: "A phone showing the order received page: \"Thank you, Ana! Your eggs are A-OK.\", the delivery slot, cash on delivery and the order status timeline",
+              fit: "mockup",
+              place: { width: "min(56%, max(180px, 15vw))", left: "50%", top: "0", transform: "translateX(-50%)" },
               tint: "#FEF4C0",
               chip: { label: "Received to delivered", value: "5 steps" },
             },
@@ -891,9 +899,10 @@ const projects = [
               label: "Come back",
               title: "Reorder, credits and standing orders",
               text: "A business account shows recent orders with one-tap reorder, the tray-return credit waiting for the next order and the coming standing deliveries.",
-              image: "/assets/rcl-egg-trading/journey-account.webp",
-              alt: "A demo business account's overview for a fictional hotel: recent orders with Reorder buttons, ₱55 of tray-return credit and the next four standing deliveries",
-              fit: "screen",
+              image: "/assets/rcl-egg-trading/mock-tablet-account.webp",
+              alt: "A tablet showing a business account's overview for a fictional hotel: recent orders with Reorder buttons, ₱55 of tray-return credit and the next standing deliveries",
+              fit: "mockup",
+              place: { width: "min(104%, max(340px, 42vw))", left: "auto", top: "auto", right: "-2%", bottom: "-2%" },
               tile: "wide",
               tint: "#D6E8FF",
               chip: { label: "Tray-return credit", value: "₱55" },
@@ -912,17 +921,16 @@ const projects = [
           },
           title: "From the coop to the receipt.",
           titleAccent: ["receipt"],
-          intro: "Behind the shop, staff run the day: a flock's collection becomes dated stock, sold oldest first and billed with an official receipt.",
+          intro: "Behind the shop, staff run the day on the screen that fits the job: a phone at the coop, a laptop in the stockroom, a tablet at the sales desk.",
           steps: [
             {
               label: "Collect",
               title: "The day's eggs, by grade",
-              text: "Each flock's collection is logged by grade; rejects are counted but never reach stock.",
-              image: "/assets/rcl-egg-trading/journey-collect.webp",
-              alt: "The Log egg collection form for Flock Beta: 9 trays of Grade AA, 7 of Grade A, 3 of Grade B and 1 of rejects, collected by Maria Santos",
-              fit: "screen",
-              // a portrait form, kept near its own size on wide tiles
-              place: { width: "min(150%, 500px)", left: "0", top: "0" },
+              text: "Logged on a phone at the coop, grade by grade; rejects are counted but never reach stock.",
+              image: "/assets/rcl-egg-trading/mock-phone-collect.webp",
+              alt: "A phone showing the Log egg collection form for Flock Beta: 9 trays of Grade AA, 7 of Grade A, 3 of Grade B and 1 of rejects, collected by Maria Santos",
+              fit: "mockup",
+              place: { width: "min(56%, max(180px, 15vw))", left: "50%", top: "0", transform: "translateX(-50%)" },
               tint: "#FFF8E8",
               chip: { label: "To stock", value: "19 trays" },
             },
@@ -930,9 +938,10 @@ const projects = [
               label: "Stock",
               title: "Every batch, by freshness",
               text: "Each grade becomes a batch with its rack, trays left and best-before, from Fresh to Pull now.",
-              image: "/assets/rcl-egg-trading/journey-stock.webp",
-              alt: "The Egg Stock table: batches by flock and grade with rack locations, trays left, best-before dates and freshness tags from Expired to Fresh",
-              fit: "screen",
+              image: "/assets/rcl-egg-trading/mock-laptop-stock.webp",
+              alt: "A laptop showing the Egg Stock table: batches by flock and grade with rack locations, trays left, best-before dates and freshness tags from Expired to Fresh",
+              fit: "mockup",
+              place: { width: "min(104%, max(340px, 42vw))", left: "auto", top: "auto", right: "-2%", bottom: "-2%" },
               tile: "wide",
               tint: "#FEF4C0",
               chip: { label: "Shelf life, Grade AA", value: "21 days" },
@@ -941,11 +950,10 @@ const projects = [
               label: "Sell",
               title: "An order, first-expiring first",
               text: "Batches are offered oldest first, with VAT and the client's tray-return credit worked out on the order. Online orders land in the same list.",
-              image: "/assets/rcl-egg-trading/journey-sell.webp",
-              alt: "The New sales order form for Sunrise Hotel Group: a Grade AA batch flagged to deliver promptly, 12% VAT and ₱50 of tray-return credit applied",
-              fit: "screen",
-              // a portrait form, kept near its own size on wide tiles
-              place: { width: "min(112%, 560px)", left: "0", top: "0" },
+              image: "/assets/rcl-egg-trading/mock-tablet-sell.webp",
+              alt: "A tablet showing the New sales order form for Sunrise Hotel Group: a Grade AA batch flagged to deliver promptly, 12% VAT and ₱50 of tray-return credit applied",
+              fit: "mockup",
+              place: { width: "min(104%, max(340px, 42vw))", left: "auto", top: "auto", right: "-2%", bottom: "-2%" },
               tile: "wide",
               tint: "#D6E8FF",
               chip: { label: "Tray credit applied", value: "−₱50" },
@@ -954,11 +962,10 @@ const projects = [
               label: "Bill",
               title: "The official receipt",
               text: "Each order prints an official receipt with VAT, payment terms and the balance due; the business details on it are placeholders.",
-              image: "/assets/rcl-egg-trading/journey-receipt.webp",
-              alt: "An official receipt for Sunrise Hotel Group: 10 trays of Grade AA and 5 of Grade A, ₱828 VAT and ₱7,728 due",
-              fit: "screen",
-              // a portrait form, kept near its own size on wide tiles
-              place: { width: "min(150%, 560px)", left: "0", top: "0" },
+              image: "/assets/rcl-egg-trading/mock-paper-receipt.webp",
+              alt: "A printed official receipt for Sunrise Hotel Group: 10 trays of Grade AA and 5 of Grade A, ₱828 VAT and ₱7,728 due",
+              fit: "mockup",
+              place: { width: "min(84%, max(240px, 22vw))", left: "50%", top: "0", transform: "translateX(-50%)" },
               tint: "#FEF4C0",
               chip: { label: "Total amount due", value: "₱7,728" },
             },
@@ -983,9 +990,9 @@ const projects = [
         plain: true,
       },
       outcome: {
-        headline: "Built end to end. Next: the Supabase backend.",
+        headline: "Built end to end. Next: launch.",
         titleAccent: ["end", "to", "end"],
-        text: "Both sides run end to end: an order placed in the shop holds stock oldest first and lands in the back office, ready to pack, deliver and bill. Before launch, the business confirms its details and its accountant reviews the tax, payroll and receipt rules.",
+        text: "Both sides run end to end on Supabase: an order placed in the shop holds stock oldest first and lands in the back office, ready to pack, deliver and bill. Before launch, the business confirms its details and its accountant reviews the tax, payroll and receipt rules.",
         noteLabel: "how these were simulated",
         // what the app could be worth to a supplier of this size, from the
         // simulations in the evidence; uses no RCL sales figures
