@@ -706,7 +706,22 @@ const projects = [
         kind: "implemented",
         text: "Measured in development: splitting the shop and the back office into separate bundles cut the first download from 288 KB to 86 KB gzipped, and layout shift went from 0.32 to 0 on the Shop page and from 0.21 to 0 on product pages.",
       },
+      {
+        kind: "simulation",
+        text: "Online reach: if the shop wins 2 new households a week, each ordering 3 trays a month, and keeps 3 in 4 of them from one month to the next, about 34 households are ordering by month 12. That's about 100 more trays a month, 7.6% on top of the roughly 1,320 sold today.",
+      },
+      {
+        kind: "simulation",
+        text: "Stock rotation: a year of daily collections and orders, run 200 times, with demand at 97% of supply and the app's shelf lives (AA 21 days, A 18, B 14). Picking trays at random, 2.7% of each collection passes its best-before on the rack; selling the oldest first, 0.3%. That keeps about 35 trays a month for sale.",
+      },
+      {
+        kind: "estimate",
+        text: "Staff time, at about 250 orders a month with 1 in 3 placed in the shop: an order taken by hand (message, sheet, VAT and credit, written receipt) is taken as 8 minutes, against 1 minute to confirm a shop order and 3 to enter a counter order in the app; the daily rack check as 30 minutes by hand and 10 with the freshness flags; each semi-monthly payroll run as 4 hours by hand and 1 in the app. That's about 56 hours a month by hand and 17 in the app.",
+      },
     ],
+    // shown under the outcome, with the simulations above
+    evidenceNote:
+      "All three use a model supplier sized like the app's own simulated 90-day history (about 47 trays collected and 43 sold a day; 47% Grade AA, 39% A and 14% B) and no RCL sales figures. The minutes are assumptions, not timings. They show what the app makes possible; only real orders after launch can show what it achieves.",
     limitations:
       "It isn't live for customers yet: it runs in local demo mode on fictional data, and the Supabase backend is designed for but not yet connected. Business details such as delivery zones, fees and prices are placeholders marked \"To confirm\" until the business supplies them. Payroll, tax and receipt features are reference versions for its accountant to check, not certified software, and stock photos stand in until it has its own photography.",
     story: {
@@ -968,35 +983,51 @@ const projects = [
         plain: true,
       },
       outcome: {
-        headline: "A working demo. Next: the Supabase backend.",
-        titleAccent: ["working", "demo"],
-        text: "Both sides run end to end in local demo mode: a shop order holds stock oldest first and lands in the back office, ready to pack, deliver and bill. Before launch, the business confirms its details and its accountant reviews the tax, payroll and receipt rules.",
-        // speed checks from the build (see the evidence); measured in
-        // development, not on a live deployment
-        impactsLabel: "Measured in development, in demo mode",
+        headline: "Built end to end. Next: the Supabase backend.",
+        titleAccent: ["end", "to", "end"],
+        text: "Both sides run end to end: an order placed in the shop holds stock oldest first and lands in the back office, ready to pack, deliver and bill. Before launch, the business confirms its details and its accountant reviews the tax, payroll and receipt rules.",
+        noteLabel: "how these were simulated",
+        // what the app could be worth to a supplier of this size, from the
+        // simulations in the evidence; uses no RCL sales figures
+        impactsLabel: "For a supplier selling about 43 trays a day (simulated)",
         impacts: [
           {
-            value: "−70%",
-            label: "first download for shoppers, 288 KB down to 86 KB, after splitting off the back office",
+            value: "+7.6%",
+            label: "more trays sold a month by month 12, from about 34 households ordering online",
             tone: "accent",
             chart: {
-              caption: "Entry bundle, KB gzipped",
-              summary: "Entry bundle, gzipped: 288 KB before the split, 86 KB after.",
-              legend: ["Before", "After"],
-              groups: [{ label: "Entry", values: [288, 86], text: ["288 KB", "86 KB"] }],
+              caption: "Households ordering online, by month",
+              summary: "Households ordering online: about 20 by month 3, 29 by month 6, 32 by month 9 and 34 by month 12.",
+              groups: [
+                { label: "M3", values: [20], on: true },
+                { label: "M6", values: [28.5], on: true },
+                { label: "M9", values: [32.1], on: true },
+                { label: "M12", values: [33.6], on: true, text: ["34"] },
+              ],
             },
           },
           {
-            value: "0",
-            label: "layout shift on the Shop and product pages, down from 0.32 and 0.21",
+            value: "−89%",
+            label: "fewer trays expiring on the rack when stock goes out oldest first",
             tone: "ink",
             chart: {
-              caption: "Cumulative layout shift on phones",
-              summary: "Layout shift on phones: Shop 0.32 before, 0 after; product page 0.21 before, 0 after.",
-              legend: ["Before", "After"],
+              caption: "Trays passing best-before, % of collection",
+              summary: "Trays passing their best-before on the rack: 2.7% of the collection when picked at random, 0.3% when sold oldest first.",
+              legend: ["Picked at random", "Oldest first"],
+              groups: [{ label: "Expired", values: [2.72, 0.31], text: ["2.7%", "0.3%"] }],
+            },
+          },
+          {
+            value: "~40 h",
+            label: "of staff time freed a month on orders, stock checks and payroll",
+            chart: {
+              caption: "Staff hours a month",
+              summary: "Staff hours a month, by hand and in the app: orders 33 and 10, stock checks 15 and 5, payroll 8 and 2.",
+              legend: ["By hand", "In the app"],
               groups: [
-                { label: "Shop", values: [0.32, 0], text: ["0.32", "0"] },
-                { label: "Product", values: [0.21, 0], text: ["0.21", "0"] },
+                { label: "Orders", values: [33.2, 9.7], text: ["33", "10"] },
+                { label: "Stock", values: [15.2, 5.1], text: ["15", "5"] },
+                { label: "Payroll", values: [8, 2], text: ["8", "2"] },
               ],
             },
           },
