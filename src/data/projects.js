@@ -574,119 +574,122 @@ const projects = [
     category: "applications",
     // Also listed under these filters (the card shows only the primary).
     alsoIn: ["data-reporting"],
-    tags: ["React", "Vite", "Recharts", "Role-based access", "Data modeling", "Supabase-ready"],
+    tags: ["React", "Vite", "E-commerce", "Brand system", "Role-based access", "Data modeling", "Supabase-ready"],
     // Feeds the hero figures strip (highlights.js).
     sector: "Agriculture & food trading",
     // Made for a real organization: a prospective client, RCL Egg Trading.
+    // Business details in the app are placeholders marked "To confirm", and
+    // all demo data is fictional: state nothing about RCL itself as fact.
     realWorld: true,
     featured: false,
     stage: "Working app · Supabase backend next",
     stageKind: "build",
     highlights: [
-      { value: "6 modules", label: "In one system" },
+      { value: "Shop + 6 modules", label: "On one data layer" },
       { value: "6 roles", label: "Each with its own access" },
     ],
-    tagline: "One back office for an egg supplier, from the day's collection to the books.",
+    tagline: "An online egg shop and the back office behind it, on one data layer.",
     summary:
-      "One back office for an egg supplier, from flock and stock to invoices and payroll.",
+      "An online shop for an egg supplier and the back office behind it, from the day's collection to the receipt.",
     // Three short lines for the case study's "at a glance" row.
     glance: {
       problem: "Every part of the business kept its own spreadsheet.",
-      built: "One back office for the farm, stock, sales, deliveries, payroll and books.",
-      result: "A working back office in React and Vite, its data layer ready for Supabase.",
+      built: "An online shop and a back office for the farm, stock, sales, deliveries, payroll and books.",
+      result: "A working shop and back office in demo mode, built to switch to Supabase.",
     },
     subtitle:
-      "A back-office app for a Philippine egg supplier's daily operations.",
+      "An online shop and back office for an egg supplier in Cebu.",
     logo: "/assets/rcl-egg-trading/rcl-egg-trading_logo.png",
     logoBg: "/assets/rcl-egg-trading/rcl-egg-trading_bg.png",
     icon: "/assets/rcl-egg-trading/rcl-egg-trading_logo_icon.png",
     facts: {
       role: "Software Developer",
-      stack: "React 19 · Vite · Recharts · localStorage (Supabase-ready)",
+      stack: "React 19 · Vite · React Router 7 · Recharts · Local demo data (Supabase-ready)",
       timeline: "2026, Cebu",
       stage: "Working app · Supabase backend next",
     },
     overview:
-      "A small egg supplier keeps its operations across spreadsheets and paper. I scoped and built a back-office app that brings those records into one back office, from each flock's daily collection to the receipt, the delivery and the books, with each role seeing only the parts of the business it works with. It comes with a public site for the business's customers.",
+      "An egg supplier keeps its operations across spreadsheets and paper. I scoped and built two connected apps on one data layer: a public online shop where households and businesses order graded, dated eggs, and a back office that runs the rest, from each flock's daily collection to the receipt, the delivery and the books. For the shop, I first wrote a brand platform and design direction from the company's Logo Guide, then rebuilt the site from an approved mockup. It runs in demo mode on fictional data; the Supabase backend is designed for but not yet connected.",
     problem:
       "Collections, stock, sales, deliveries, staff and accounts were tracked in separate spreadsheets and on paper. There was no single source of truth, no way to see which trays would expire first, and no way to give staff access to only the records relevant to their work.",
     users:
-      "The owner and managers, the farm manager, sales and warehouse staff, drivers and the accountant.",
+      "Households and businesses (hotels, bakeries, restaurants, canteens and retailers) ordering online; in the back office, the owner and managers, the farm manager, sales and warehouse staff, drivers and the accountant.",
     contribution: {
-      text: "I worked solo, from requirements and data model to the application and its public site.",
+      text: "I worked solo, from the brand platform and data model to both apps.",
       items: [
-        "Mapped the business's day-to-day records into one linked data model of 20 record types",
+        "Wrote a brand platform and design direction from RCL's Logo Guide 2025, keeping approved facts apart from draft copy marked \"To confirm\"",
+        "Rebuilt the public site from an approved Home mockup: Logo Guide shapes extracted as vectors, shared black photo covers and grade \"sleeve\" product cards",
+        "Built the online shop: catalog, cart, four-step checkout with delivery slots, order tracking, customer accounts, standing orders and wholesale quotes",
         "Built the back office in React 19 and Vite: farm, inventory, sales, logistics, HR and payroll, and accounting, with a dashboard across them",
-        "Turned each grade of a day's collection into a stock batch with its own best-before, sold first-expiring first",
-        "Linked deliveries to packaging: trips deduct trays and crates, and returned trays become credit on the client's next order",
-        "Built semi-monthly payroll with SSS, PhilHealth, Pag-IBIG and withholding tax, with printable payslips",
-        "Added official receipts, BIR reference reports and QuickBooks CSV and IIF import and export",
-        "Implemented role-based access for six roles",
-        "Kept the data in the browser for now, with every data function mapped to its Supabase call",
+        "Put both apps behind one async data API, its storage picked by an environment variable: the local demo adapter is built, the Supabase one comes next",
+        "Turned each grade of a day's collection into a stock batch with its own best-before; online and back-office orders both sell from it first-expiring first",
+        "Generated a deterministic 90-day demo history, with a check that the records shown in this case study never change",
+        "Built semi-monthly payroll, official receipts and BIR reference reports as reference versions for the business's accountant to check",
+        "Split the shop and the back office into separate bundles and removed layout shift on phones",
       ],
     },
     scope: {
-      intro: "The app covers six connected areas of the business, with a dashboard across them:",
+      intro: "Two sides of one platform, on one data layer:",
       items: [
-        "Farm: flocks, daily collection by grade, feed and health",
-        "Inventory: egg batches by freshness, packaging and waste",
-        "Sales: orders, clients, credit terms and official receipts",
-        "Logistics: trips, vehicles, drivers and tray returns",
-        "HR and payroll: attendance, semi-monthly payroll and payslips",
-        "Accounting: profit and loss, expenses, tax reports and QuickBooks",
+        "Online shop: catalog, product pages, cart, checkout and order tracking",
+        "Customer accounts: orders, tray-return credits and standing orders",
+        "Wholesale: business accounts, quotes and account pricing",
+        "Farm and inventory: flocks, daily collection by grade, egg batches by freshness",
+        "Sales and logistics: orders, official receipts, trips and tray returns",
+        "HR, payroll and accounting: payslips, profit and loss, tax reports and QuickBooks",
       ],
     },
     // The template shows the first three, each with its one-line payoff.
     decisions: [
       {
         title: "A best-before on every tray",
-        body: "Each grade of a day's collection becomes its own stock batch, with a shelf life and tray price set by grade. Orders offer batches first-expiring first, and stock is flagged three days before it expires.",
+        body: "Each grade of a day's collection becomes its own stock batch, with a shelf life set by grade. The shop and the back office both sell from those batches, first-expiring first, and stock is flagged three days before it expires.",
         payoff: "The oldest eggs go out first.",
-        // the grade rules in the app's data layer (GRADE_CONFIG)
+        // the grade rules in the app's data layer
         visual: {
           kind: "rows",
           title: "batch rules · by grade",
           rows: [
-            ["Grade AA", "21 days · ₱480/tray"],
-            ["Grade A", "18 days · ₱420/tray"],
-            ["Grade B", "14 days · ₱360/tray"],
-            ["near expiry", "3 days left"],
+            ["Grade AA", "best before 21 days"],
+            ["Grade A", "best before 18 days"],
+            ["Grade B", "best before 14 days"],
+            ["near expiry", "flagged at 3 days left"],
           ],
-          summary: "orders list batches first-expiring first",
+          summary: "shop and counter orders sell oldest first",
+        },
+      },
+      {
+        title: "One data API, two sources",
+        body: "Every screen, in the shop and the back office, calls the same data API. An environment variable picks the storage behind it: the local demo adapter today, Supabase once the backend is connected. The screens never know which one they use.",
+        payoff: "Swap the storage, keep the app.",
+        // the adapter choice in src/data/client.js, quotes normalised
+        visual: {
+          kind: "code",
+          file: "src/data/client.js",
+          lines: [
+            "async function loadAdapter() {",
+            "  if (DATA_SOURCE === \"local\")",
+            "    return import(\"./adapters/local/index.js\");",
+            "  // next: the Supabase adapter",
+            "}",
+          ],
+        },
+      },
+      {
+        title: "The brand, straight from its guide",
+        body: "Rather than redraw the company's doodles, I extracted the Logo Guide's shapes as vectors and set them at the edges of bold colour fields, never behind prices or text. Stock photos stand in until the business has its own, never captioned as its farm or people, and no photo repeats on a page.",
+        payoff: "The site feels like the packaging.",
+        // the rebuilt Home, from the approved mockup
+        visual: {
+          kind: "image",
+          src: "/assets/rcl-egg-trading/built-home.webp",
+          alt: "The redesigned Home page: \"A sunny state of mind.\" in blue on an eggshell field beside a large glossy yolk, with Shop for home and Order for your business buttons and Logo Guide shapes at the edges",
         },
       },
       {
         title: "Returned trays become credit",
-        body: "Finishing a delivery trip records the trays and crates each client hands back. They go back into packaging stock, and the client gets a credit memo that comes off their next order on its own.",
+        body: "Finishing a delivery trip records the trays and crates each client hands back. They go back into packaging stock, and the client gets a credit memo (₱5 a tray, ₱20 a crate, valid 90 days) that comes off their next order on its own.",
         payoff: "Returns pay the client back.",
-        // the return credits and memo rules in the demo data
-        visual: {
-          kind: "rows",
-          title: "trip complete · tray returns",
-          rows: [
-            ["30-egg plastic tray", "₱5 credit"],
-            ["bulk plastic crate", "₱20 credit"],
-            ["credit memo", "valid 90 days"],
-            ["next order", "applied on save"],
-          ],
-          summary: "returned trays go back into stock",
-        },
-      },
-      {
-        title: "Built for Supabase, running without it",
-        body: "For now, every record lives in the browser. Each data function carries the Supabase call that replaces it, so the move to a hosted PostgreSQL database changes the data layer, not the screens.",
-        payoff: "Swap the storage, keep the app.",
-        // one of the app's data functions, as written
-        visual: {
-          kind: "code",
-          file: "src/db.js",
-          lines: [
-            "// supabase.from('flocks').select('*')",
-            "export function getAllFlocks() {",
-            "  return load(KEY.flocks);",
-            "}",
-          ],
-        },
       },
       {
         title: "Access by role",
@@ -697,43 +700,48 @@ const projects = [
     evidence: [
       {
         kind: "implemented",
-        text: "A working app in React 19 and Vite: six modules and a dashboard, six demo roles and a public site, on demo data stored in the browser.",
+        text: "A working online shop and back office in React 19 and Vite: six modules, six demo staff roles and demo customer accounts, on fictional data stored in the browser.",
+      },
+      {
+        kind: "implemented",
+        text: "Measured in development: splitting the shop and the back office into separate bundles cut the first download from 288 KB to 86 KB gzipped, and layout shift went from 0.32 to 0 on the Shop page and from 0.21 to 0 on product pages.",
       },
     ],
     limitations:
-      "It isn't deployed yet: its data lives in the browser for now, and the Supabase backend is the next step, not yet connected. It isn't presented as tax- or payroll-compliant software: those rules would need checking by the business and its accountant before any real use.",
+      "It isn't live for customers yet: it runs in local demo mode on fictional data, and the Supabase backend is designed for but not yet connected. Business details such as delivery zones, fees and prices are placeholders marked \"To confirm\" until the business supplies them. Payroll, tax and receipt features are reference versions for its accountant to check, not certified software, and stock photos stand in until it has its own photography.",
     story: {
       kpis: [
-        { value: "6", label: "Connected modules, from the farm to the books" },
-        { value: "6", label: "Roles, each seeing only its own modules" },
-        { value: "3", label: "Egg grades, each with its own shelf life and tray price" },
+        { value: "2", label: "Connected apps, an online shop and a back office" },
+        { value: "6", label: "Back-office modules, from the farm to the books" },
+        { value: "6", label: "Staff roles, each seeing only its own modules" },
       ],
       context: {
         text: "Collections, stock, sales, deliveries, staff and accounts were tracked in separate spreadsheets and on paper. Nothing was the single source of truth, nobody could see which trays would expire first, and there was no way to show staff only the records their job needed.",
-        audience: "The owner and managers, the farm manager, sales and warehouse staff, drivers and the accountant.",
+        audience: "Households and businesses ordering online, and the owner, managers, farm, sales and warehouse staff, drivers and the accountant behind them.",
       },
       ownership: {
-        summary: "Solo, from requirements to a working app.",
+        summary: "Solo, from brand platform to a working shop.",
         phases: [
-          { label: "Requirements", mine: true, text: "Daily records mapped" },
-          { label: "Data model", mine: true, text: "20 linked record types" },
-          { label: "Build", mine: true, text: "React 19 and Vite" },
-          { label: "Access", mine: true, text: "Six roles" },
-          { label: "Public site", mine: true, text: "Catalog and contact" },
+          { label: "Brand platform", mine: true, text: "From the Logo Guide" },
+          { label: "Design direction", mine: true, text: "Home mockup, v1 to v3.2" },
+          { label: "Data API", mine: true, text: "One API, local adapter" },
+          { label: "Online shop", mine: true, text: "Cart to order tracking" },
+          { label: "Back office", mine: true, text: "Six modules, six roles" },
         ],
       },
       flow: {
         kind: "features",
         items: [
+          { title: "Online shop", body: "Grade cards, a four-step checkout with delivery slots, order tracking, accounts and standing orders." },
           { title: "Farm", body: "Flocks, each day's collection by grade, and feed and health logs that file their own expenses." },
           { title: "Inventory", body: "Egg batches by freshness and rack, packaging stock, and waste and rejects." },
           { title: "Sales", body: "Orders from batches first-expiring first, with VAT, credit terms and official receipts." },
           { title: "Logistics", body: "Trips by truck and driver, with packaging deducted and tray returns credited." },
-          { title: "HR and payroll", body: "Attendance and semi-monthly payroll with SSS, PhilHealth and Pag-IBIG, and payslips." },
+          { title: "HR and payroll", body: "Attendance, semi-monthly payroll and payslips, as reference rules for the accountant to check." },
           { title: "Accounting", body: "Profit and loss, expenses, BIR reference reports and QuickBooks import and export." },
         ],
       },
-      decisionsHeadline: "Three decisions behind one back office.",
+      decisionsHeadline: "Three decisions behind one platform.",
       // The deck. A worker lifting a full tray of brown eggs in morning
       // sun, the kicker, logo and tagline on the plain cream wall to its
       // left, in dark blue; on phones they sit above the photo, on the
@@ -745,10 +753,10 @@ const projects = [
         text: "#123f6b",
         highlight: "#005EB8",
         font: "Poppins, sans-serif",
-        kicker: "Egg supplier back office · six modules",
+        kicker: "Egg supplier · online shop and back office",
         logo: { src: "/assets/rcl-egg-trading/rcl-egg-trading_logo.png", alt: "RCL Egg Trading", wide: true },
-        tagline: "Every tray, accounted for.",
-        accent: ["accounted", "for"],
+        tagline: "Every tray has a date.",
+        accent: ["has", "a", "date"],
         image: {
           src: "/assets/rcl-egg-trading/cover-trays.webp",
           alt: "A worker in a blue shirt lifting a full blue tray of brown eggs off a stack of trays in morning sunlight",
@@ -769,15 +777,15 @@ const projects = [
         accent: "#005EB8",
         font: "Poppins, sans-serif",
         thumb: "tile",
-        lead: "RCL Egg Trading's back office brings an egg supplier's records into one app,",
-        rest: "from each flock's collection to receipts, deliveries, payroll and the books, split by role.",
+        lead: "RCL Egg Trading's platform pairs an online egg shop with the back office behind it,",
+        rest: "from a household's checkout to each flock's collection, the receipt and the books, on one data layer.",
         meta: [
           ["Client", "RCL Egg Trading"],
           ["Year", "2026"],
-          ["Platform", "Web app"],
+          ["Platform", "Web shop + back office"],
           ["Role", "Solo developer"],
         ],
-        tags: ["Requirements", "Data modeling", "Front-end", "Role-based access", "Payroll rules", "Prototyping"],
+        tags: ["Brand platform", "Design direction", "E-commerce UX", "Data modeling", "Front-end", "Role-based access"],
       },
       why: {
         background: "#005EB8",
@@ -790,21 +798,21 @@ const projects = [
           src: "/assets/rcl-egg-trading/rcl-egg-trading_logo_icon.png",
           alt: "RCL Egg Trading's mascot, an egg-shaped chick",
         },
-        lines: ["Why one", "back office?"],
-        subhead: "Because every part of the business kept its own spreadsheet.",
-        text: "Collections, stock, sales, deliveries, staff and accounts lived in separate sheets and on paper, with no single source of truth, no view of which trays would expire first, and no way to show staff only what their job needed.",
+        lines: ["Why one", "platform?"],
+        subhead: "Because the shop and the stockroom have to agree.",
+        text: "Records lived in separate sheets and on paper. Put a shop on top of that and it can sell a tray the farm doesn't have. So an online order, a walk-in sale and a hotel's standing order are the same order record, drawing on the same dated stock batches.",
         points: [
           {
-            value: "6",
-            unit: "modules",
-            title: "The whole business, one app",
-            text: "Farm, inventory, sales, logistics, payroll and accounting.",
+            value: "1",
+            unit: "data API",
+            title: "One source of truth",
+            text: "The shop and the back office read and write the same records.",
           },
           {
-            value: "20",
-            unit: "record types",
-            title: "Define it once",
-            text: "Flocks, batches, clients, orders, trips and staff, linked by ID instead of re-typed per sheet.",
+            value: "2",
+            unit: "doors",
+            title: "Home and business, equal weight",
+            text: "Shop for home and Order for your business sit side by side on the key pages.",
           },
           {
             value: "6",
@@ -814,7 +822,9 @@ const projects = [
           },
         ],
       },
-      // 04: a day's eggs through the app, on its demo data.
+      // 04: an order through both sides of the platform, on its demo data.
+      // Steps 3–6 show the protected demo records (Flock Beta, the Egg
+      // Stock table, the Sunrise Hotel Group order and receipt).
       journey: {
         theme: {
           background: "#FFF8E8",
@@ -824,10 +834,31 @@ const projects = [
           font: "Poppins, sans-serif",
           plain: true,
         },
-        title: "From the coop to the receipt.",
+        title: "From the cart to the receipt.",
         titleAccent: ["receipt"],
-        intro: "Follow a day's eggs through the app I built, on its demo data.",
+        intro: "Follow eggs through both sides of the platform, on its fictional demo data: an order in the shop, then a day's collection through to a hotel's receipt in the back office.",
         steps: [
+          {
+            label: "Shop",
+            title: "Grade cards like the packaging",
+            text: "Each grade gets its own colour sleeve, its best-before and a from-price per tray with VAT included.",
+            image: "/assets/rcl-egg-trading/journey-shop.webp",
+            alt: "The shop's three grade cards: Grade AA on yolk yellow, Grade A on orange and Grade B on green, each with its best-before, a demo price per tray and an Add tray button",
+            fit: "screen",
+            tile: "wide",
+            tint: "#FEF4C0",
+            chip: { label: "Best before, Grade AA", value: "21 days" },
+          },
+          {
+            label: "Check out",
+            title: "A delivery time they choose",
+            text: "Contact, delivery, payment, review. Zones, fees and slots are placeholders marked To confirm, and no money moves in the demo.",
+            image: "/assets/rcl-egg-trading/journey-checkout.webp",
+            alt: "The checkout's delivery step: an address in Mandaue City, a delivery zone marked To confirm, and morning and afternoon delivery slots with the first one chosen",
+            fit: "screen",
+            tint: "#D6E8FF",
+            chip: { label: "Checkout", value: "4 steps" },
+          },
           {
             label: "Collect",
             title: "The day's eggs, by grade",
@@ -890,9 +921,39 @@ const projects = [
         plain: true,
       },
       outcome: {
-        headline: "A working back office, ready for its backend.",
+        headline: "A working shop and back office, ready for a backend.",
         titleAccent: ["working"],
-        text: "All six modules run end to end on demo data in the browser, and every data function is already mapped to its Supabase call. Before any real use, the business and its accountant would need to check its tax and payroll rules.",
+        text: "Both sides run end to end in local demo mode: an order placed in the shop holds stock first-expiring first and shows up in the back office. Supabase is designed for, behind the same data API, but not yet connected. Before real use, the business needs to confirm its details, and its accountant needs to check the tax, payroll and receipt rules.",
+        // speed checks from the build (see the evidence); measured in
+        // development, not on a live deployment
+        impactsLabel: "Measured in development, in demo mode",
+        impacts: [
+          {
+            value: "−70%",
+            label: "first download, after splitting the shop from the back office",
+            tone: "accent",
+            chart: {
+              caption: "Entry bundle, KB gzipped",
+              summary: "Entry bundle, gzipped: 288 KB before the split, 86 KB after.",
+              legend: ["Before", "After"],
+              groups: [{ label: "Entry", values: [288, 86], text: ["288 KB", "86 KB"] }],
+            },
+          },
+          {
+            value: "0",
+            label: "layout shift on the Shop and product pages",
+            chart: {
+              caption: "Cumulative layout shift on phones",
+              summary: "Layout shift on phones: Shop 0.32 before, 0 after; product page 0.21 before, 0 after.",
+              legend: ["Before", "After"],
+              groups: [
+                { label: "Shop", values: [0.32, 0], text: ["0.32", "0"] },
+                { label: "Product", values: [0.21, 0], text: ["0.21", "0"] },
+              ],
+            },
+          },
+          { value: "6", label: "back-office modules and an online shop on one data API" },
+        ],
       },
       closing: {
         background: "#FED141",
@@ -910,11 +971,11 @@ const projects = [
         },
       },
       skills: [
-        "Requirements → data model",
+        "Brand platform → design system",
+        "E-commerce UX",
         "Relational data modelling",
         "Role-based access control",
         "React · Vite",
-        "Business-process mapping",
       ],
     },
     services: ["business-applications"],
