@@ -561,9 +561,11 @@ function Slide({ theme = {}, index, label, className = "", children }) {
 // `image` + `fit` ("phone" frames a phone screenshot; "mockup" shows a
 // transparent device render as is), `place` (optional CSS for the render:
 // width, left, top, to crop in on the device) and `chip` ({ label, value }).
-function Journey({ journey }) {
+// `story.journey` may also be a list, one slide per part (each with its own
+// `label`, e.g. "the customer's side"); the slides after it renumber.
+function Journey({ journey, index = 4 }) {
   return (
-    <Slide theme={journey.theme} index={4} label="the journey" className="cs-journey">
+    <Slide theme={journey.theme} index={index} label={journey.label ?? "the journey"} className="cs-journey">
       <div className="cs-slide__head">
         <h2 className="cs-slide__title">
           <Accented text={journey.title} words={journey.titleAccent} />
@@ -622,9 +624,9 @@ function Journey({ journey }) {
 // decisions as cards. A decision with a `visual` shows that real artifact
 // from the build (a code excerpt, test output or a piece of the app's UI)
 // in place of its body text; its payoff closes the card.
-function Built({ theme, ownership, decisions, headline, titleAccent }) {
+function Built({ theme, ownership, decisions, headline, titleAccent, index = 5 }) {
   return (
-    <Slide theme={theme} index={5} label="how I built it" className="cs-built">
+    <Slide theme={theme} index={index} label="how I built it" className="cs-built">
       <div className="cs-built__head">
         <h2 className="cs-slide__title">
           <Accented text={ownership.summary} words={titleAccent} />
@@ -751,10 +753,10 @@ function BuiltVisual({ visual }) {
 // (without → with), the "with" bars solid and the rest faint. Values show
 // only where a group has `text`. Keep each card to a figure, a short line and
 // one chart; conditions go once in `impactsLabel`.
-function Outcome({ theme, outcome, kpis, method, note }) {
+function Outcome({ theme, outcome, kpis, method, note, index = 6 }) {
   const impacts = outcome.impacts ?? kpis.map((kpi) => ({ value: kpi.value, label: kpi.label }));
   return (
-    <Slide theme={theme} index={6} label="outcome" className="cs-result">
+    <Slide theme={theme} index={index} label="outcome" className="cs-result">
       <div className="cs-result__grid">
         <div className="cs-result__copy">
           {outcome.status && <p className="cs-result__status">{outcome.status}</p>}
@@ -1111,6 +1113,10 @@ function CaseTemplate({ project, nextProject }) {
   const hasTeammates = phases.some((phase) => !phase.mine);
   const method =
     project.evidence?.filter((item) => METHOD_KINDS.has(item.kind)) ?? [];
+  // the journey slides: one, or a list of parts
+  const journeys = story.journey
+    ? Array.isArray(story.journey) ? story.journey : [story.journey]
+    : [];
 
   // what it shows about me, and the next step; a slide of its own in the deck
   const close = (
@@ -1162,8 +1168,11 @@ function CaseTemplate({ project, nextProject }) {
       {/* the deck: with a journey, sections 4–7 are slides */}
       {story.journey && (
         <>
-          <Journey journey={story.journey} />
+          {journeys.map((journey, i) => (
+            <Journey key={journey.title} journey={journey} index={4 + i} />
+          ))}
           <Built
+            index={4 + journeys.length}
             theme={story.builtTheme}
             ownership={story.ownership}
             decisions={project.decisions}
@@ -1177,12 +1186,13 @@ function CaseTemplate({ project, nextProject }) {
               kpis={story.kpis}
               method={method}
               note={project.evidenceNote}
+              index={5 + journeys.length}
             />
           )}
           {story.closing ? (
             <Closing closing={story.closing} contactTo={contactLink(project)} />
           ) : (
-            <Slide theme={story.closeTheme} index={7} label="skills & contact" className="cs-deck-close">
+            <Slide theme={story.closeTheme} index={6 + journeys.length} label="skills & contact" className="cs-deck-close">
               {close}
             </Slide>
           )}
