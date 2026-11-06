@@ -642,7 +642,7 @@ const projects = [
     // The template shows the first three, each with its one-line payoff.
     decisions: [
       {
-        title: "A best-before on every tray",
+        title: "Every tray carries a date",
         body: "Each grade of a day's collection becomes its own stock batch, with a shelf life set by grade. The shop and the back office both sell from those batches, first-expiring first, and stock is flagged three days before it expires.",
         payoff: "The oldest eggs go out first.",
         // the grade rules in the app's data layer
@@ -655,13 +655,13 @@ const projects = [
             ["Grade B", "best before 14 days"],
             ["near expiry", "flagged at 3 days left"],
           ],
-          summary: "shop and counter orders sell oldest first",
+          summary: "every channel sells oldest first",
         },
       },
       {
-        title: "One data API, two sources",
+        title: "One data API, two back ends",
         body: "Every screen, in the shop and the back office, calls the same data API. An environment variable picks the storage behind it: the local demo adapter today, Supabase once the backend is connected. The screens never know which one they use.",
-        payoff: "Swap the storage, keep the app.",
+        payoff: "Swap the storage, not the screens.",
         // the adapter choice in src/data/client.js, quotes normalised
         visual: {
           kind: "code",
@@ -676,9 +676,9 @@ const projects = [
         },
       },
       {
-        title: "The brand, straight from its guide",
+        title: "Drawn from the Logo Guide, not redrawn",
         body: "Rather than redraw the company's doodles, I extracted the Logo Guide's shapes as vectors and set them at the edges of bold colour fields, never behind prices or text. Stock photos stand in until the business has its own, never captioned as its farm or people, and no photo repeats on a page.",
-        payoff: "The site feels like the packaging.",
+        payoff: "The site looks like the packaging.",
         // the rebuilt Home, from the approved mockup
         visual: {
           kind: "image",
@@ -720,13 +720,13 @@ const projects = [
         audience: "Households and businesses ordering online, and the owner, managers, farm, sales and warehouse staff, drivers and the accountant behind them.",
       },
       ownership: {
-        summary: "Solo, from brand platform to a working shop.",
+        summary: "Solo, from the brand to the books.",
         phases: [
-          { label: "Brand platform", mine: true, text: "From the Logo Guide" },
+          { label: "Brand platform", mine: true, text: "Facts kept apart from drafts" },
           { label: "Design direction", mine: true, text: "Home mockup, v1 to v3.2" },
-          { label: "Data API", mine: true, text: "One API, local adapter" },
-          { label: "Online shop", mine: true, text: "Cart to order tracking" },
-          { label: "Back office", mine: true, text: "Six modules, six roles" },
+          { label: "Data API", mine: true, text: "Local now, Supabase next" },
+          { label: "Online shop", mine: true, text: "Cart, checkout, tracking" },
+          { label: "Back office", mine: true, text: "6 modules, 6 roles" },
         ],
       },
       flow: {
@@ -741,7 +741,7 @@ const projects = [
           { title: "Accounting", body: "Profit and loss, expenses, BIR reference reports and QuickBooks import and export." },
         ],
       },
-      decisionsHeadline: "Three decisions behind one platform.",
+      decisionsHeadline: "Three calls that keep the shop and the stockroom in step.",
       // The deck. A worker lifting a full tray of brown eggs in morning
       // sun, the kicker, logo and tagline on the plain cream wall to its
       // left, in dark blue; on phones they sit above the photo, on the
@@ -755,8 +755,8 @@ const projects = [
         font: "Poppins, sans-serif",
         kicker: "Egg supplier · online shop and back office",
         logo: { src: "/assets/rcl-egg-trading/rcl-egg-trading_logo.png", alt: "RCL Egg Trading", wide: true },
-        tagline: "Every tray has a date.",
-        accent: ["has", "a", "date"],
+        tagline: "Every tray accounted for.",
+        accent: ["accounted", "for"],
         image: {
           src: "/assets/rcl-egg-trading/cover-trays.webp",
           alt: "A worker in a blue shirt lifting a full blue tray of brown eggs off a stack of trays in morning sunlight",
@@ -799,26 +799,26 @@ const projects = [
           alt: "RCL Egg Trading's mascot, an egg-shaped chick",
         },
         lines: ["Why one", "platform?"],
-        subhead: "Because the shop and the stockroom have to agree.",
-        text: "Records lived in separate sheets and on paper. Put a shop on top of that and it can sell a tray the farm doesn't have. So an online order, a walk-in sale and a hotel's standing order are the same order record, drawing on the same dated stock batches.",
+        subhead: "A shop can't sell eggs the stockroom can't see.",
+        text: "When stock sits in one sheet and orders in another, a website can sell a tray that's already gone while the oldest eggs wait at the back. Here an online order, a walk-in sale and a hotel's standing order are one order record, drawing on the same dated batches.",
         points: [
           {
+            value: "21",
+            unit: "days · AA",
+            title: "Dated, not guessed",
+            text: "Each grade of a day's collection becomes a batch with its own best-before: 21 days for AA, 18 for A and 14 for B, flagged 3 days early.",
+          },
+          {
             value: "1",
-            unit: "data API",
-            title: "One source of truth",
-            text: "The shop and the back office read and write the same records.",
+            unit: "order record",
+            title: "One order, every channel",
+            text: "Online, walk-in and standing orders draw on the same batches, oldest first, so the shop only sells what's on the rack.",
           },
           {
-            value: "2",
-            unit: "doors",
-            title: "Home and business, equal weight",
-            text: "Shop for home and Order for your business sit side by side on the key pages.",
-          },
-          {
-            value: "6",
-            unit: "roles",
-            title: "Each role sees its part",
-            text: "From the farm manager's flocks to the driver's trips and the accountant's books.",
+            value: "₱5",
+            unit: "/ tray returned",
+            title: "Returns become credit",
+            text: "Each tray handed back earns ₱5, and each crate ₱20, taken off the client's next order on its own.",
           },
         ],
       },
@@ -906,6 +906,8 @@ const projects = [
               image: "/assets/rcl-egg-trading/journey-collect.webp",
               alt: "The Log egg collection form for Flock Beta: 9 trays of Grade AA, 7 of Grade A, 3 of Grade B and 1 of rejects, collected by Maria Santos",
               fit: "screen",
+              // a portrait form, kept near its own size on wide tiles
+              place: { width: "min(150%, 500px)", left: "0", top: "0" },
               tint: "#FFF8E8",
               chip: { label: "To stock", value: "19 trays" },
             },
@@ -927,6 +929,8 @@ const projects = [
               image: "/assets/rcl-egg-trading/journey-sell.webp",
               alt: "The New sales order form for Sunrise Hotel Group: a Grade AA batch flagged to deliver promptly, 12% VAT and ₱50 of tray-return credit applied",
               fit: "screen",
+              // a portrait form, kept near its own size on wide tiles
+              place: { width: "min(112%, 560px)", left: "0", top: "0" },
               tile: "wide",
               tint: "#D6E8FF",
               chip: { label: "Tray credit applied", value: "−₱50" },
@@ -934,10 +938,12 @@ const projects = [
             {
               label: "Bill",
               title: "The official receipt",
-              text: "Each order prints an official receipt with the business's TIN, VAT and the balance due.",
+              text: "Each order prints an official receipt with VAT, payment terms and the balance due; the business details on it are placeholders.",
               image: "/assets/rcl-egg-trading/journey-receipt.webp",
               alt: "An official receipt for Sunrise Hotel Group: 10 trays of Grade AA and 5 of Grade A, ₱828 VAT and ₱7,728 due",
               fit: "screen",
+              // a portrait form, kept near its own size on wide tiles
+              place: { width: "min(150%, 560px)", left: "0", top: "0" },
               tint: "#FEF4C0",
               chip: { label: "Total amount due", value: "₱7,728" },
             },
@@ -962,16 +968,16 @@ const projects = [
         plain: true,
       },
       outcome: {
-        headline: "A working shop and back office, ready for a backend.",
-        titleAccent: ["working"],
-        text: "Both sides run end to end in local demo mode: an order placed in the shop holds stock first-expiring first and shows up in the back office. Supabase is designed for, behind the same data API, but not yet connected. Before real use, the business needs to confirm its details, and its accountant needs to check the tax, payroll and receipt rules.",
+        headline: "A working demo. Next: the Supabase backend.",
+        titleAccent: ["working", "demo"],
+        text: "Both sides run end to end in local demo mode: a shop order holds stock oldest first and lands in the back office, ready to pack, deliver and bill. Before launch, the business confirms its details and its accountant reviews the tax, payroll and receipt rules.",
         // speed checks from the build (see the evidence); measured in
         // development, not on a live deployment
         impactsLabel: "Measured in development, in demo mode",
         impacts: [
           {
             value: "−70%",
-            label: "first download, after splitting the shop from the back office",
+            label: "first download for shoppers, 288 KB down to 86 KB, after splitting off the back office",
             tone: "accent",
             chart: {
               caption: "Entry bundle, KB gzipped",
@@ -982,7 +988,8 @@ const projects = [
           },
           {
             value: "0",
-            label: "layout shift on the Shop and product pages",
+            label: "layout shift on the Shop and product pages, down from 0.32 and 0.21",
+            tone: "ink",
             chart: {
               caption: "Cumulative layout shift on phones",
               summary: "Layout shift on phones: Shop 0.32 before, 0 after; product page 0.21 before, 0 after.",
@@ -993,7 +1000,6 @@ const projects = [
               ],
             },
           },
-          { value: "6", label: "back-office modules and an online shop on one data API" },
         ],
       },
       closing: {
