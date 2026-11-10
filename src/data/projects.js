@@ -796,7 +796,9 @@ const projects = [
         muted: "#8a8f9a",
         accent: "#005EB8",
         font: "Poppins, sans-serif",
-        thumb: "tile",
+        // plays the case study's video (story.video) from the card, in a
+        // popup; the card shows the video's poster as its thumbnail
+        showVideo: true,
         lead: "RCL Egg Trading's platform pairs an online egg shop with the back office behind it,",
         rest: "from a household's checkout to each flock's collection, the receipt and the books, on one data layer.",
         meta: [
@@ -806,6 +808,15 @@ const projects = [
           ["Role", "Solo developer"],
         ],
         tags: ["Brand platform", "Design direction", "E-commerce UX", "Data modeling", "Front-end", "Role-based access"],
+      },
+      // The promotional video, built in Remotion from the storefront's own
+      // screens; the caption shows under it in the popup.
+      video: {
+        src: "/assets/rcl-egg-trading/promo.mp4",
+        poster: "/assets/rcl-egg-trading/promo-poster.jpg",
+        duration: "0:48",
+        alt: "RCL Egg Trading promotional video: \"How old is your egg?\", then how the shop dates every tray and sends the oldest out first",
+        caption: "A 48-second promo I built in Remotion from the storefront's own screens. Voice-over made in Google AI Studio (voice Fola); the score is original and code-generated.",
       },
       why: {
         background: "#005EB8",
