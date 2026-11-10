@@ -2377,7 +2377,7 @@ const projects = [
     category: "automation",
     // Also listed under these filters (the card shows only the primary).
     alsoIn: ["data-reporting"],
-    tags: ["HTML & CSS", "JavaScript", "Supabase", "Netlify", "Google Apps Script", "Google Sheets", "REST APIs"],
+    tags: ["HTML & CSS", "JavaScript", "Supabase", "PostgreSQL", "Netlify", "Google Apps Script", "Google Sheets", "REST APIs"],
     // Feeds the hero figures strip (highlights.js).
     sector: "Events",
     featured: false,
@@ -2388,10 +2388,12 @@ const projects = [
     // Figures from the hosts' dashboard as it stood after the event (last
     // synced Oct 29, 2026): 71 invited, 45 replied, 42 coming, 3 not, 26
     // waiting, head count 44 with the hosts, 39 guesses (25 boy, 14 girl)
-    // and 25 messages.
+    // and 25 messages. After the event the hosts went through the 26 who
+    // didn't reply: around 7 couldn't come, and 15 were less at home online
+    // or too busy to remember.
     highlights: [
       { value: "45 of 71", label: "Guests replied (63%)" },
-      { value: "Follow-ups", label: "Who hasn't replied, listed live" },
+      { value: "71 → 26", label: "Guests left to follow up" },
     ],
     // 16:7 artwork for the /work card (replaces the typed placeholder).
     cardArt: "/assets/gender-reveal-rsvp/card.webp",
@@ -2402,7 +2404,7 @@ const projects = [
     glance: {
       problem: "71 guests, three questions, replies scattered across group chats.",
       built: "A three-step RSVP site and a Google Sheets dashboard that updates itself.",
-      result: "45 replies in 16 days: 42 coming, 39 guesses and 25 messages for the baby.",
+      result: "45 replies in 16 days tallied themselves, leaving 26 guests to follow up instead of 71.",
     },
     subtitle:
       "An RSVP site and self-updating dashboard for a family gender reveal.",
@@ -2428,9 +2430,13 @@ const projects = [
         "Wrote a Google Apps Script that pulls replies from Supabase through its API into Google Sheets",
         "Built the hosts' dashboard: headline counts, response rate, head count, replies over time, guesses, latest messages and a list of who hasn't replied yet",
         "Deployed the site on Netlify, with a shareable link and the QR code on the printed invite",
+        "Built a notes page that pins every message to a board for the parents to keep, showing names, messages and dates only, with an optional time capsule that seals it until a set date",
+        "After the event, added replying for someone else, with its rules in the database and 31 database checks run as the site's public role",
       ],
     },
     // The template shows the first three, each with its one-line payoff.
+    // The dashboard call comes fourth: the "why" slide and the journey
+    // already show the sheet that fills itself in.
     decisions: [
       {
         title: "Pick your name, don't type it",
@@ -2447,6 +2453,40 @@ const projects = [
             ["then", "is this you?"],
           ],
           summary: "unknown or misspelled names: 0",
+        },
+      },
+      {
+        title: "Make the guess part of the party",
+        body: "The guess reads Little Lyle or Little Ivy, after the parents, and a yes sends up balloons in the guessed colour. It stays optional, like the message for the baby.",
+        payoff: "Optional, and 39 of 45 guessed.",
+        // the guess on the reply form; a window like the other two cards
+        visual: {
+          kind: "rows",
+          title: "your guess · the reply form",
+          rows: [
+            ["Little Lyle", "it's a boy"],
+            ["Little Ivy", "it's a girl"],
+            ["on a yes", "balloons in that colour"],
+            ["required", "no"],
+          ],
+          summary: "guessed: 39 of 45 replies",
+        },
+      },
+      {
+        title: "Let family reply for each other",
+        body: "15 guests who never replied were less at home online or too busy to remember. After the event I added \"I'm replying for them\": a relative adds their name once and can reply for a whole household. The database keeps a guest's own reply over a relative's, and the phone keeps remembering its own guest.",
+        payoff: "Ready for the next family event.",
+        // the proxy-reply checks, run as the site's public role on a local copy
+        visual: {
+          kind: "tests",
+          command: "node dbtest.mjs",
+          lines: [
+            "proxy › saved with the relative's name",
+            "proxy › never overwrites a guest's own reply",
+            "self › replaces a relative's reply",
+            "closed › refuses both kinds",
+          ],
+          summary: "31 passed, 0 failed",
         },
       },
       {
@@ -2467,17 +2507,6 @@ const projects = [
         },
       },
       {
-        title: "Make the guess part of the party",
-        body: "The guess reads Little Lyle or Little Ivy, after the parents, and a yes sends up balloons in the guessed colour. It stays optional, like the message for the baby.",
-        payoff: "39 guests played along.",
-        // the reveal on the day, with the hosts behind
-        visual: {
-          kind: "image",
-          src: "/assets/gender-reveal-rsvp/reveal.webp",
-          alt: "A pickleball paddle dusted with pink powder after the reveal, the hosts hugging by the white balloon arch behind it",
-        },
-      },
-      {
         title: "The database holds the rules, not the page",
         body: "The page only calls three database functions, never the guest table itself. Closing the RSVP is set on the database side, and guests can change their reply until then; the latest one counts.",
         payoff: "Guests can't break it, even by accident.",
@@ -2491,7 +2520,7 @@ const projects = [
     demo: {
       kind: "walkthrough",
       intro:
-        "Screens from the live site and the hosts' Google Sheets dashboard. Contact numbers, guest messages and the list of guests yet to reply are blurred.",
+        "Screens from the site, with the hosts' dashboard redrawn in the site's style from their Google Sheet. The site's link, contact numbers and guest names are left out, and the notes page is shown with its sample notes.",
       steps: [
         {
           title: "Open the invite",
@@ -2519,15 +2548,15 @@ const projects = [
         },
         {
           title: "Hosts: dashboard",
-          body: "In Google Sheets: invited, coming, not coming, waiting, response rate and head count, plus replies, guesses and replies-over-time charts, the shared link and QR code, and the RSVP deadline.",
+          body: "Invited, coming, not coming, waiting, response rate and head count, the replies and guesses, and a list of who still hasn't replied, so the hosts know who to follow up with.",
           image: "/assets/gender-reveal-rsvp/dashboard.webp",
-          alt: "Google Sheets RSVP dashboard with headline counts, a replies donut chart and a guesses bar chart",
+          alt: "The hosts' RSVP dashboard redrawn in the invite's style: 71 invited, 42 coming, 3 not coming, 26 waiting, 63% response rate and a head count of 44, a replies donut, a guesses bar chart and a follow-up list with names hidden",
         },
         {
-          title: "Hosts: follow-ups & messages",
-          body: "Below the charts: a list of who still hasn't replied, so the hosts know who to follow up with, and the latest messages from guests.",
-          image: "/assets/gender-reveal-rsvp/dashboard-lists.webp",
-          alt: "Dashboard section with the replies-over-time chart and the follow-up and message lists, blurred for privacy",
+          title: "Notes for the baby",
+          body: "Every message is pinned to a board as a sticky note for the parents to keep. Tapping one opens it up close, with Previous and Next to read the rest.",
+          image: "/assets/gender-reveal-rsvp/notes.webp",
+          alt: "The 'Notes for Baby Biyaya' page: a board of pastel sticky notes, each a message signed by a guest, shown with sample notes",
         },
       ],
     },
@@ -2548,26 +2577,44 @@ const projects = [
         kind: "milestone",
         text: "39 guests guessed: 25 said boy and 14 said girl. Baby Biyaya is a girl.",
       },
+      {
+        kind: "implemented",
+        text: "After the reveal, the 25 messages were pinned to a notes page for the parents to keep. It shows each guest's name, message and date, never codes, guesses or who's coming.",
+      },
+      {
+        kind: "implemented",
+        text: "Replying for someone else passes 31 database checks run as the site's public role on a local copy, and the sheet export passes 8 more. It hasn't been used at an event yet.",
+      },
+      {
+        kind: "implemented",
+        text: "The hosts followed up from the dashboard's list of 26 guests who hadn't replied, instead of asking all 71. Going through it after the event, around 7 couldn't come and 15 were less at home online or too busy to remember.",
+      },
+      {
+        kind: "projection",
+        text: "Projected, not measured: the 45 replies at the event plus the 15 guests who, by the hosts' account, didn't reply because they were less at home online or too busy to remember, had a relative replied for them. That's 60 of 71, or 85%. Replying for someone else hasn't been used at an event yet.",
+      },
     ],
     limitations:
-      "It's built for one private family event. With name search on, anyone with the shared link can reply for any name on the list, which is fine among family and friends. The personal links already work on their own, so a public event would switch name search off.",
+      "It's built for one private family event. With name search on, anyone with the shared link can reply for any name on the list, which is fine among family and friends; a public event would switch name search off and rely on the personal links. A link also can't reach everyone: 15 guests who didn't reply were less at home online or too busy to remember, so the head count was a floor rather than the final number.",
+    nextSteps:
+      "Replying for someone else is built and tested, and the sheet script counts replies sent by family, but it hasn't been used at an event yet. The site is reusable as is: change the event details in one config file, swap the guest list and clear the replies.",
     story: {
       kpis: [
         { value: "45/71", label: "Guests replied, every reply matched to a name" },
-        { value: "13", label: "Replies on the first day" },
-        { value: "25", label: "Messages left for Baby Biyaya" },
+        { value: "71 → 26", label: "Guests the hosts had to follow up" },
+        { value: "25", label: "Notes kept for Baby Biyaya" },
       ],
       context: {
         text: "My brother and sister-in-law needed three answers for their gender reveal: who's coming, who hasn't replied, and what guests are guessing. Replies were scattered across group chats, and there was no time to keep a list by hand.",
         audience: "71 invited guests of every age replying from their phones, and the two hosts following along.",
       },
       ownership: {
-        summary: "Solo, from the invite's QR code to the dashboard.",
+        summary: "Solo, from the invite's QR code to the keepsake.",
         phases: [
           { label: "Guest flow", mine: true, text: "Find, confirm, reply" },
           { label: "Storage", mine: true, text: "Replies in Supabase" },
-          { label: "Sync", mine: true, text: "Apps Script via the API" },
-          { label: "Dashboard", mine: true, text: "Google Sheets, live" },
+          { label: "Dashboard", mine: true, text: "Apps Script into Google Sheets" },
+          { label: "Keepsake", mine: true, text: "Notes for the baby" },
           { label: "Launch", mine: true, text: "Netlify, link and QR code" },
         ],
       },
@@ -2600,15 +2647,15 @@ const projects = [
           },
           {
             title: "Hosts' dashboard",
-            body: "In Google Sheets: head count, response rate, replies, guesses and replies over time.",
+            body: "Head count, response rate, replies, guesses and who still hasn't replied, with names hidden here.",
             image: "/assets/gender-reveal-rsvp/dashboard.webp",
-            alt: "Google Sheets RSVP dashboard with headline counts, a replies donut chart and a guesses bar chart",
+            alt: "The hosts' RSVP dashboard redrawn in the invite's style: 71 invited, 42 coming, 3 not coming, 26 waiting, 63% response rate and a head count of 44, a replies donut, a guesses bar chart and a follow-up list with names hidden",
           },
           {
-            title: "Follow-ups",
-            body: "Who still hasn't replied and the latest messages, blurred here for privacy.",
-            image: "/assets/gender-reveal-rsvp/dashboard-lists.webp",
-            alt: "Dashboard section with the replies-over-time chart and the follow-up and message lists, blurred for privacy",
+            title: "Notes for the baby",
+            body: "Every message pinned to a board for the parents to keep, shown here with sample notes.",
+            image: "/assets/gender-reveal-rsvp/notes.webp",
+            alt: "The 'Notes for Baby Biyaya' page: a board of pastel sticky notes, each a message signed by a guest, shown with sample notes",
           },
         ],
       },
@@ -2647,14 +2694,14 @@ const projects = [
         font: "Poppins, sans-serif",
         thumb: "card",
         lead: "Gender Reveal RSVP is a mobile responsive RSVP site for a family gender reveal,",
-        rest: "with every reply synced to a Google Sheets dashboard the hosts already use.",
+        rest: "with every reply synced to a Google Sheets dashboard the hosts already use, and every message kept for the baby.",
         meta: [
           ["Client", "Family event"],
           ["Year", "2026"],
           ["Platform", "Web · Google Sheets"],
           ["Role", "Software developer"],
         ],
-        tags: ["Guest flow", "Supabase", "Apps Script", "REST APIs", "Dashboard design", "Netlify"],
+        tags: ["Guest flow", "Supabase", "Apps Script", "REST APIs", "Dashboard design", "Keepsake page", "Netlify"],
       },
       why: {
         background: "#4f74a8",
@@ -2663,16 +2710,17 @@ const projects = [
         accent: "#f8c3bb",
         font: "Poppins, sans-serif",
         titleStyle: "plain",
-        // the printed invite, its QR code leading to the site
+        // the problem, drawn in the invite's style: replies buried in a
+        // family group chat (made-up relatives, not real messages)
         image: {
-          src: "/assets/gender-reveal-rsvp/invite.webp",
-          alt: "The printed invite: Boy or Girl, please RSVP for Biyaya's Gender Reveal, with the date, venue, all-white dress code, the October 18 deadline and a QR code to scan",
+          src: "/assets/gender-reveal-rsvp/group-chat.webp",
+          alt: "Illustration: a phone showing a 71-member family group chat where the hosts' request to reply is buried under questions about the time, place and date, a few yeses, emoji and a plea for a head count, under the words “who's actually coming?”",
           frame: true,
-          ratio: "1118 / 1498",
+          ratio: "1120 / 1500",
         },
         lines: ["Why an", "RSVP site?"],
         subhead: "Because replies were getting lost in group chats.",
-        text: "The hosts had three questions: who's coming, who hasn't replied, and what guests are guessing. There was no single place to see the answers, and no time to keep a list by hand. The invite asks for one thing: scan, find your name, then tap yes or no.",
+        text: "The hosts had three questions: who's coming, who hasn't replied, and what guests are guessing. There was no single place to see the answers, and no time to keep a list by hand. The site asks guests for one thing: find your name, then tap yes or no.",
         points: [
           {
             value: "71",
@@ -2703,27 +2751,17 @@ const projects = [
           font: "Poppins, sans-serif",
           plain: true,
         },
-        title: "From the group chat to the head count.",
-        titleAccent: ["head", "count"],
-        intro: "Follow one guest's reply from the invite's QR code to the hosts' dashboard.",
+        title: "From the group chat to a keepsake.",
+        titleAccent: ["keepsake"],
+        intro: "Follow one guest's reply from the invite's QR code to the hosts' dashboard, and on to the notes kept for the baby.",
         steps: [
-          {
-            label: "Open",
-            title: "Open the invite",
-            text: "The QR code on the invite or the link in the family chat opens the date, venue, dress code and deadline.",
-            image: "/assets/gender-reveal-rsvp/landing.webp",
-            alt: "RSVP landing page with event details and a 'Find your name' search box",
-            fit: "screen",
-            tint: "#ffffff",
-          },
           {
             label: "Find",
             title: "Find your name",
-            text: "Two letters of a first name or nickname narrow the hosts' list; guests tap their own.",
+            text: "The invite's QR code opens the event details; two letters of a name narrow the hosts' list.",
             image: "/assets/gender-reveal-rsvp/search.webp",
             alt: "Name search showing matching guests after typing two letters",
             fit: "screen",
-            tile: "wide",
             tint: "#e7eef8",
           },
           {
@@ -2741,12 +2779,26 @@ const projects = [
           {
             label: "Tally",
             title: "The hosts' dashboard",
-            text: "Head count, response rate, guesses and replies over time, updated on its own.",
+            text: "Head count, replies, guesses and who's left to follow up, synced from the site every 5 minutes.",
+            // redrawn in the site's style from the hosts' Google Sheet, with
+            // the figures from its last sync and no link, QR code or names
             image: "/assets/gender-reveal-rsvp/dashboard.webp",
-            alt: "Google Sheets RSVP dashboard with headline counts, a replies donut chart and a guesses bar chart",
+            alt: "The hosts' RSVP dashboard redrawn in the invite's style: 71 invited, 42 coming, 3 not coming, 26 waiting, 63% response rate and a head count of 44, a replies donut, a guesses bar chart and a follow-up list with names hidden",
             fit: "screen",
+            tile: "wide",
             tint: "#ffffff",
             chip: { label: "Head count", value: "44" },
+          },
+          {
+            label: "Keep",
+            title: "Notes for the baby",
+            text: "After the reveal, every message pinned to a board for the parents to keep.",
+            // the page's preview mode: sample notes, not the guests' own
+            image: "/assets/gender-reveal-rsvp/notes.webp",
+            alt: "The 'Notes for Baby Biyaya' page: a board of pastel sticky notes, each a message signed by a guest, shown with sample notes",
+            fit: "screen",
+            tint: "#fbf3df",
+            chip: { label: "Notes kept", value: "25" },
           },
         ],
       },
@@ -2768,35 +2820,37 @@ const projects = [
         plain: true,
       },
       outcome: {
-        headline: "45 replies in, and a list of who to nudge.",
-        titleAccent: ["who", "to", "nudge"],
-        text: "Over 16 days, 45 of 71 guests replied: 42 coming and 3 not, a head count of 44 with the hosts, and the 26 still waiting on a follow-up list. 25 guests left a message for the baby, from “Welcome to the world!” to “Girl na pleaseeeee!” On October 24, the pink came out: Baby Biyaya is a girl.",
-        impactsLabel: "From the hosts' dashboard",
+        status: "Gender reveal · Oct 24, 2026",
+        headline: "26 guests to chase, not 71.",
+        titleAccent: ["not", "71"],
+        text: "Instead of asking all 71 guests across group chats, the hosts worked from one list. 45 replies came in over 16 days and tallied themselves, leaving 26 names to follow up. Going through those 26 after the event, around 7 couldn't come and 15 were guests less at home online or too busy to remember. A relative replying for them would have closed most of the gap, so that's what the site does now.",
+        impactsLabel: "For the hosts, from their dashboard",
+        noteLabel: "how the projection was made",
         impacts: [
           {
-            value: "45 of 71",
-            label: "guests replied, 13 of them on the first day",
+            value: "71 → 26",
+            label: "guests the hosts had to follow up",
             tone: "accent",
-            // the replies as they stood after the event
+            // everyone on the list, against the dashboard's follow-up list
             chart: {
-              summary: "Of 71 invited guests: 42 coming, 3 not coming, 26 still waiting.",
+              summary: "Without the RSVP the hosts would ask all 71 guests; with it, 26 were left to follow up.",
               groups: [
-                { label: "Coming", values: [42], text: ["42"], on: true },
-                { label: "Not coming", values: [3], text: ["3"] },
-                { label: "Waiting", values: [26], text: ["26"] },
+                { label: "Ask everyone", values: [71], text: ["71"] },
+                { label: "Follow-up list", values: [26], text: ["26"], on: true },
               ],
             },
           },
           {
-            value: "14 of 39",
-            label: "guessed right: Baby Biyaya is a girl",
+            value: "63 → 85%",
+            label: "response rate with family replying for the 15",
+            tag: "projected",
             tone: "ink",
-            // the guesses: Little Lyle (boy) vs Little Ivy (girl)
+            // replies at the event, against the same plus the 15 a relative could cover
             chart: {
-              summary: "Of 39 guesses, 25 said boy (Little Lyle) and 14 said girl (Little Ivy). It was a girl.",
+              summary: "45 of 71 replied at the event. With a relative replying for the 15 who were less at home online or too busy, 60 of 71 (projected).",
               groups: [
-                { label: "Little Lyle", values: [25], text: ["25"] },
-                { label: "Little Ivy", values: [14], text: ["14"], on: true },
+                { label: "At the event", values: [45], text: ["45"] },
+                { label: "With family", values: [60], text: ["60"], on: true },
               ],
             },
           },
@@ -2819,6 +2873,7 @@ const projects = [
         "Supabase",
         "Dashboard design",
         "Mobile-first UX",
+        "Database testing",
       ],
       ctaText: "Turn scattered replies into a dashboard that updates itself.",
     },
