@@ -1600,7 +1600,7 @@ const projects = [
     category: "automation",
     // Also listed under these filters (the card shows only the primary).
     alsoIn: ["applications"],
-    tags: ["Angular", "Django", "Roboflow", "Computer vision", "Decision logic"],
+    tags: ["Angular", "Django", "Roboflow", "Computer vision", "Decision logic", "Product site", "Motion design"],
     // Feeds the hero figures strip (highlights.js).
     sector: "Logistics",
     featured: false,
@@ -1608,19 +1608,19 @@ const projects = [
     stageKind: "build",
     highlights: [
       { value: "Champion", label: "SCS Days 2025 Hackathon" },
-      { value: "72%", trend: "down", label: "Wasted box space reduction" },
+      { value: "72%", trend: "down", label: "Less empty box space (simulated)" },
     ],
-    tagline: "Recommending packaging and transport from an item's size, limits and priorities.",
+    tagline: "Snap the item, get a box that fits and the transport that suits it.",
     summary:
-      "Recognizes an item and recommends the packaging and transport that fit it best.",
+      "Recognizes an item from a photo, sizes a box to fit it and picks the transport, with the reasons shown.",
     // Three short lines for the case study's "at a glance" row.
     glance: {
-      problem: "Boxes are chosen by habit, not by what goes inside.",
-      built: "Snap the item, get the right box and transport.",
-      result: "Hackathon champion; in simulation, 72% less wasted box space and 42% less cardboard.",
+      problem: "Boxes are picked by habit, not by what goes inside.",
+      built: "A photo-to-box recommender, then a product site, a working demo and a promo film.",
+      result: "Hackathon champion and a pitch to Gothong Southern; in simulation, 72% less empty box space.",
     },
     subtitle:
-      "A web app that recognizes an item from a photo and recommends packaging and transport based on what's actually being shipped.",
+      "A web app that recognizes an item from a photo, sizes the box to fit and recommends the transport, with the reasons shown.",
     logo: "/assets/paagi/paagi_logo.png",
     logoBg: "/assets/paagi/paagi_bg.png",
     icon: "/assets/paagi/paagi_logo_icon.png",
@@ -1629,36 +1629,83 @@ const projects = [
       alt: "Paagi pitch visual showing the Paagi app icon on a phone home screen",
     },
     facts: {
-      role: "Problem analysis · web demo · pitch",
-      stack: "Angular · Django · Roboflow",
-      timeline: "2025, Cebu",
+      role: "Problem analysis · full-stack demo · product site · pitch",
+      stack: "Angular · Django · Roboflow · Remotion",
+      timeline: "2025–2026, Cebu",
       stage: "Hackathon champion · SCS Days 2025",
     },
     overview:
-      "Paagi recognizes an item from a photo, retrieves its details and recommends how to pack and move it. During the SCS Days 2025 Hackathon (Jaguars' Lair) I built the working demo: an Angular front end and a Django API that sends the photo to an object detection model, matches the result to a product record, and walks through packaging and transport options. The project won the hackathon, and Gothong Southern's CTO invited me to present it to the company's IT and R&D teams.",
+      "Paagi recognizes an item from a photo, sizes a box to fit it and recommends how to move it. At the SCS Days 2025 Hackathon (Jaguars' Lair) I built the working demo: an Angular front end and a Django API that sends the photo to a Roboflow object-detection model, matches the result to a product record and walks through packaging and transport options. It won, and Gothong Southern's CTO invited me to present it to the company's IT and R&D teams. I've since rebuilt Paagi as a product site with a working browser demo, ported to Angular 19, and cut a 41-second promo film in Remotion.",
     problem:
-      "Packaging and vehicle choices are often made by habit or rough estimate. Boxes end up oversized, filler gets wasted, and vehicle space goes unused. Better choices need the item's real dimensions and constraints, and those aren't usually in front of the person packing.",
+      "Packaging and vehicle choices are usually made by habit or rough estimate. Boxes come out oversized, filler fills the gap and truck space goes unused, and couriers bill the empty space through volumetric weight. Better choices need the item's real size and handling needs, and those are rarely in front of the person packing.",
     users:
-      "Shippers and logistics counter staff choosing packaging, and customers who care about cost, speed or protection.",
+      "Shippers and logistics counter staff choosing packaging, and customers weighing cost, speed or protection.",
     contribution: {
-      text: "I worked on the problem analysis and the decision logic, built the demo end to end (the Angular screens, the Django product API and the hook into the Roboflow detection workflow) and helped deliver the pitch.",
+      text: "I worked on the problem and the decision logic, built the hackathon demo end to end and helped deliver the pitch, then rebuilt Paagi as a product.",
+      items: [
+        "Framed the problem: why boxes come out oversized, and what the packer needs to know to do better",
+        "Designed the decision logic: drop what can't ship, then rank the rest by the customer's priority, with a reason for every pick",
+        "Built the hackathon demo: Angular screens, a Django product API and the hook into a Roboflow detection workflow",
+        "Ran a 1,000-item box-fit simulation, priced at PHLPost's published parcel rates",
+        "Designed and built a five-page product site with a working browser demo, then ported it to Angular 19",
+        "Made a 41-second promo film in Remotion, with a synthesized soundtrack and an AI voice-over",
+      ],
     },
     // The template shows the first three, each with its one-line payoff.
     decisions: [
       {
         title: "Constraints before preferences",
-        body: "Options that don't fit the item's dimensions, protection needs or carrier limits are dropped first. Only then is the rest ranked by what the customer cares about: cost, speed, protection or less waste.",
+        body: "Packs and routes that can't carry the item are dropped first: no mailer for a rigid item, no air freight for anything flammable. Only then is the rest ranked by what the customer cares about: cost, speed, protection or less waste.",
         payoff: "Nothing recommended that can't ship.",
+        // the demo's ranking for the sample kettle
+        visual: {
+          kind: "rows",
+          title: "the kettle · ranked for less waste",
+          rows: [
+            ["poly mailer", "dropped: rigid item"],
+            ["1 · fitted box, sea", "least cardboard"],
+            ["2 · fitted box, air", "faster, same box"],
+            ["3 · padded box, sea", "more padding"],
+          ],
+          summary: "dropped first, ranked second",
+        },
       },
       {
         title: "Reasons, not just answers",
-        body: "Every suggestion shows why it was picked, so counter staff can check it and override it.",
+        body: "Every pick comes with its box size, padding, billed weight and a one-line reason, so counter staff can check it before they pack and override it when they know better.",
         payoff: "Staff keep the final call.",
+        visual: {
+          kind: "rows",
+          title: "the pick · as shown at the counter",
+          rows: [
+            ["pack", "fitted box, 25 × 20 × 30 cm"],
+            ["padding", "1 cm on every side"],
+            ["billed weight", "3.0 kg (stock box: 5.4 kg)"],
+            ["why", "least cardboard, 31% less"],
+          ],
+          summary: "one tap to override",
+        },
       },
       {
-        title: "Box-fit rules, tested in simulation",
-        body: "Alongside the demo, a 1,000-item simulation picked each box from the item's dimensions in 5 cm steps, against the smallest of three stock boxes that fits.",
+        title: "Sized from the item, not the shelf",
+        body: "The box is worked out from the item: its size plus padding (1 cm, or 3 cm if fragile), rounded up to the next 5 cm. In a 1,000-item simulation, that left 72% less empty space than the smallest of three stock boxes that fits.",
         payoff: "72% less empty box space, simulated.",
+        visual: {
+          kind: "rows",
+          title: "box-fit rule · the kettle",
+          rows: [
+            ["the item", "22 × 16 × 24 cm"],
+            ["+ padding", "24 × 18 × 26 cm"],
+            ["round up, 5 cm", "25 × 20 × 30 cm"],
+            ["billed weight", "3.0 kg at 5,000 cm³/kg"],
+          ],
+          summary: "−72% empty space across 1,000 items, simulated",
+        },
+      },
+      {
+        title: "Simulated, and labelled so",
+        body: "The site, its calculator and the film all mark the savings as simulated, with the method a click away. The demo ranks on relative weights, not live courier rates.",
+        payoff: "No number oversells it.",
       },
     ],
     demo: {
@@ -1687,7 +1734,15 @@ const projects = [
       },
       {
         kind: "implemented",
-        text: "Working demo: photo → object detection → product record → packaging and transport pages, built in Angular and Django during the hackathon.",
+        text: "Hackathon demo: photo → Roboflow object detection → product record → packaging and transport pages, built in Angular and Django.",
+      },
+      {
+        kind: "implemented",
+        text: "Product site: five pages (home, demo, how it works, impact, about) with a working browser demo of the box-fit and ranking rules, ported to Angular 19 standalone components.",
+      },
+      {
+        kind: "implemented",
+        text: "Promo film: 41 seconds, built in Remotion, with a soundtrack synthesized from scratch and an AI voice-over.",
       },
       {
         kind: "simulation",
@@ -1699,11 +1754,11 @@ const projects = [
       },
     ],
     evidenceNote:
-      "Simulation inputs: items 5–38 cm per side, 3 cm padding for fragile items and 1 cm otherwise, volumetric weight at PHLPost's 5,000 cm³/kg divisor, and PHLPost's 2023 domestic parcel rates (Administrative Order 21-14) at ₱58 per US$. It uses synthetic items and assumed box sizes, not shipment data. The demo's own packaging and freight figures were placeholders and aren't reported here.",
+      "Simulation inputs: items 5–38 cm per side, 3 cm padding for fragile items and 1 cm otherwise, volumetric weight at PHLPost's 5,000 cm³/kg divisor, and PHLPost's 2023 domestic parcel rates (Administrative Order 21-14) at ₱58 per US$. It uses synthetic items and assumed box sizes, not shipment data. The hackathon demo's own packaging and freight figures were placeholders and aren't reported here.",
     limitations:
-      "The demo was built within the hackathon's time limit. Detection and product matching work, but the product table holds a single trained item (a kettle), and the packaging and freight pages show placeholder figures. It hasn't been used for real shipments, so the box and postage savings are simulated results, not measured ones.",
+      "The hackathon demo detects a single trained item (a kettle), and its packaging and freight pages showed placeholder figures. The product site's demo simulates recognition on four sample items and ranks on relative weights, not live courier rates. Paagi hasn't been used for real shipments, so the box and postage savings are simulated, not measured.",
     nextSteps:
-      "Training detection on a real product catalogue, replacing the placeholder packaging logic with the box-fit rules from the simulation, and comparing against a shipper's actual box choices would show whether the saving holds.",
+      "Training detection on a real product catalogue, wiring the box-fit rules into the API, and comparing the picks against a shipper's actual box choices would show whether the saving holds.",
     story: {
       kpis: [
         { value: "1st", label: "Place, SCS Days 2025 Hackathon (Jaguars' Lair)" },
@@ -1711,31 +1766,32 @@ const projects = [
         { value: "₱1M", label: "Less postage per 1,000 parcels (simulated)" },
       ],
       context: {
-        text: "Packing is usually done by habit or rough estimate: boxes come out oversized, filler is wasted and truck space goes unused. Better choices need the item's real size and handling needs, and those are rarely in front of the person packing.",
+        text: "Packing is usually done by habit or rough estimate: the box comes out too big, filler fills the gap, truck space goes unused and couriers bill the empty space through volumetric weight. Better choices need the item's real size and handling needs, and those are rarely in front of the person packing.",
         audience: "Shippers and counter staff choosing packaging, and customers weighing cost, speed or protection.",
       },
       ownership: {
-        summary: "Problem, logic and demo, built in one hackathon.",
+        summary: "Won in a hackathon, then rebuilt as a product.",
         phases: [
           { label: "Problem", mine: true, text: "Why boxes go wrong" },
           { label: "Decision logic", mine: true, text: "Constraints, then priorities" },
-          { label: "Demo", mine: true, text: "Angular, Django, Roboflow" },
+          { label: "Hackathon demo", mine: true, text: "Angular, Django, Roboflow" },
           { label: "Pitch", mine: true, text: "Delivered with the team" },
+          { label: "Product site", mine: true, text: "Five pages, a working demo" },
+          { label: "Promo film", mine: true, text: "41 seconds, in Remotion" },
         ],
       },
       flow: {
         kind: "features",
         items: [
-          { title: "Snap the item", body: "A photo goes to a Roboflow object-detection workflow." },
-          { title: "Match the record", body: "The detected item is matched to its dimensions, weight and handling flags." },
-          { title: "Get a recommendation", body: "Packaging and transport options that fit, ranked by the customer's priority, with the reasons shown." },
+          { title: "Snap", body: "A photo of the item goes in, and the item is recognized." },
+          { title: "Match", body: "Its size, weight and handling flags come from its product record, and staff can correct them." },
+          { title: "Rank", body: "Packs and routes that can't carry it drop out; the rest are ranked by the customer's priority." },
+          { title: "Explain", body: "The pick shows its box, padding, billed weight and the reason it won." },
         ],
       },
       decisionsHeadline: "Three rules behind every recommendation.",
-      // The deck. Draft structure: the journey's steps have no screenshots
-      // yet (dev shows a frame to fill).
-      // A parcel handed over at a navy front door, the kicker, logo and
-      // tagline (from the team's pitch deck) on the door's plain left.
+      // The deck. A parcel handed over at a navy front door, the kicker, logo
+      // and tagline (from the team's pitch deck) on the door's plain left.
       cover: {
         layout: "overlay",
         caption: true,
@@ -1743,8 +1799,7 @@ const projects = [
         text: "#f2f2f2",
         highlight: "#f7841f",
         font: "Urbanist, sans-serif",
-        // a no-break space keeps the dot on the first line on phones
-        kicker: "Hackathon champion · SCS Days 2025",
+        kicker: "Hackathon champion · SCS Days 2025",
         logo: { src: "/assets/paagi/paagi_logo.png", alt: "Paagi", wide: true },
         tagline: "Perfect fit. Zero waste.",
         accent: ["Perfect", "fit"],
@@ -1766,16 +1821,28 @@ const projects = [
         muted: "#8a94a3",
         accent: "#f7841f",
         font: "Urbanist, sans-serif",
+        // plays the case study's video (story.video) from the card, in a
+        // popup; the card keeps the logo tile as its thumbnail
+        showVideo: true,
         thumb: "tile",
-        lead: "Paagi recognizes an item from a photo and recommends how to pack it,",
-        rest: "then picks the transport that fits, with the reasons shown.",
+        lead: "Paagi recognizes an item from a photo and sizes a box to fit it,",
+        rest: "then picks the transport that suits it, with the reasons shown.",
         meta: [
           ["Event", "SCS Days 2025 Hackathon"],
-          ["Year", "2025"],
-          ["Platform", "Web app"],
+          ["Year", "2025–2026"],
+          ["Platform", "Web app + product site"],
           ["Role", "Full-stack developer"],
         ],
-        tags: ["Problem analysis", "Decision logic", "Front-end", "Django API", "Computer vision", "Pitching"],
+        tags: ["Problem analysis", "Decision logic", "Computer vision", "Product site", "Motion design", "Pitching"],
+      },
+      // The promotional video (the PR cut), built in Remotion: the vase in an
+      // oversized box, the crash, then the demo's flow and a box that fits.
+      // It shows no savings figures.
+      video: {
+        src: "/assets/paagi/promo.mp4",
+        poster: "/assets/paagi/promo-poster.jpg",
+        duration: "0:41",
+        alt: "Paagi promotional video: a vase rattles in a box five times too big and arrives crushed and late; then Paagi reads the item, picks a box that fits, and it arrives in one piece",
       },
       why: {
         background: "#0a1a2b",
@@ -1784,26 +1851,28 @@ const projects = [
         accent: "#f7841f",
         font: "Urbanist, sans-serif",
         titleStyle: "plain",
+        // the product site's comparison, both ways: the stock box picked by
+        // habit behind, the box sized to the item in front
         image: {
-          src: "/assets/paagi/paagi_pitch.png",
-          alt: "Paagi pitch visual: the Paagi app icon on a phone's home screen",
-          frame: true,
+          src: "/assets/paagi/phones-why.webp",
+          alt: "Two phones showing Paagi's box comparison for an electric kettle: picked by habit, a stock box with 100% empty space and about ₱1,690 postage; sized by Paagi, a fitted box with 28% empty space and about ₱640",
+          float: true,
         },
         lines: ["Why", "Paagi?"],
-        subhead: "Because boxes are picked by habit, not by what goes inside.",
-        text: "Oversized boxes waste filler and truck space. Better choices need the item's real size and handling needs, and those are rarely in front of the person packing.",
+        subhead: "A box picked by habit is usually a box too big.",
+        text: "Filler fills the gap, trucks carry air, and couriers charge for it: they bill the higher of actual and volumetric weight, so an oversized box costs more even when the item is light. The fix is knowing the item before choosing the box.",
         points: [
           {
             value: "1",
             unit: "photo",
             title: "Snap, don't measure",
-            text: "Detection finds the item and its record, so nobody measures by hand.",
+            text: "Recognition finds the item and its record, so nobody measures by hand.",
           },
           {
             value: "4",
             unit: "priorities",
             title: "Ranked by what matters",
-            text: "Cost, speed, protection or less waste, once options that can't fit are dropped.",
+            text: "Cost, speed, protection or less waste, once options that can't ship are dropped.",
           },
           {
             value: "−72%",
@@ -1813,50 +1882,137 @@ const projects = [
           },
         ],
       },
-      journey: {
-        theme: {
-          background: "#f4f5f7",
-          ink: "#0a1a2b",
-          muted: "#5f6b7a",
-          accent: "#e0701a",
-          font: "Urbanist, sans-serif",
-          plain: true,
+      // 04–05: one parcel through the demo, then the product site that makes
+      // the case, each screen on the device it's used on. Captured from the
+      // product site at each device's width; the demo screens follow the
+      // sample kettle.
+      journey: [
+        {
+          label: "the demo",
+          theme: {
+            background: "#f4f5f7",
+            ink: "#0a1a2b",
+            muted: "#5f6b7a",
+            accent: "#e0701a",
+            font: "Urbanist, sans-serif",
+            plain: true,
+          },
+          title: "From photo to the right box.",
+          titleAccent: ["right", "box"],
+          intro: "Follow one parcel, an electric kettle, through the working demo: a photo in, a box and a transport out, with the reasons shown.",
+          steps: [
+            {
+              label: "Snap",
+              title: "A photo, not a tape measure",
+              text: "The photo is scanned and the item recognized. The hackathon build ran a Roboflow model; the site's demo simulates it on four samples.",
+              image: "/assets/paagi/mock-tablet-snap.webp",
+              alt: "A tablet showing the demo's first step: the electric kettle being scanned in the camera view, beside the four sample items",
+              fit: "mockup",
+              place: { width: "min(104%, max(340px, 42vw))", left: "auto", top: "auto", right: "-2%", bottom: "-2%" },
+              tile: "wide",
+              tint: "#ffffff",
+              chip: { label: "Recognized", value: "Electric kettle" },
+            },
+            {
+              label: "Match",
+              title: "Its record, ready to check",
+              text: "Size, weight and handling flags fill in from the product record, and staff can correct anything before going on.",
+              image: "/assets/paagi/mock-phone-match.webp",
+              alt: "A phone showing the demo's second step: Recognized: Electric kettle, and its record of 22 by 16 by 24 cm and 1.1 kg with the Fragile flag off",
+              fit: "mockup",
+              place: { width: "min(56%, max(180px, 15vw))", left: "50%", top: "0", transform: "translateX(-50%)" },
+              tint: "#fde9d6",
+              chip: { label: "From the record", value: "22 × 16 × 24 cm" },
+            },
+            {
+              label: "Rank",
+              title: "Only what can ship, ranked",
+              text: "Packs and routes that can't carry it drop out; the rest are ranked by cost, speed, protection or less waste.",
+              image: "/assets/paagi/mock-phone-rank.webp",
+              alt: "A phone showing the demo's recommendation for the electric kettle, ranked for less waste: the stock box beside the fitted box, with 65% less empty space and 31% less cardboard",
+              fit: "mockup",
+              place: { width: "min(56%, max(180px, 15vw))", left: "50%", top: "0", transform: "translateX(-50%)" },
+              tint: "#e7ebf1",
+              chip: { label: "Empty space vs stock box", value: "−65%" },
+            },
+            {
+              label: "Pack",
+              title: "Ready to pack, with the reason",
+              text: "The pick lists the box, padding, transport and billed weight, plus why it won, so counter staff can check it or override it.",
+              image: "/assets/paagi/mock-laptop-ready.webp",
+              alt: "A laptop showing Ready to pack: a fitted box by sea freight for the electric kettle, 25 by 20 by 30 cm with 1 cm of padding, 3.0 kg billed against 5.4 kg in the stock box, and the reason it was picked",
+              fit: "mockup",
+              place: { width: "min(104%, max(340px, 42vw))", left: "auto", top: "auto", right: "-2%", bottom: "-2%" },
+              tile: "wide",
+              tint: "#fdf1e6",
+              chip: { label: "Billed weight", value: "3.0 kg, not 5.4" },
+            },
+          ],
         },
-        title: "From photo to the right box.",
-        titleAccent: ["right", "box"],
-        intro: "Follow one parcel through the demo I built: a photo in, a packaging and transport pick out, with its reasons.",
-        steps: [
-          {
-            label: "Snap",
-            title: "Snap the item",
-            text: "A photo of the item goes to an object-detection model.",
-            tint: "#ffffff",
-            chip: { label: "Trained item", value: "Kettle" },
+        {
+          label: "the product site",
+          theme: {
+            background: "#fdf1e6",
+            ink: "#0a1a2b",
+            muted: "#6b7686",
+            accent: "#e0701a",
+            font: "Urbanist, sans-serif",
+            plain: true,
           },
-          {
-            label: "Match",
-            title: "Match the record",
-            text: "The detected item is matched to its dimensions, weight and handling flags.",
-            tile: "wide",
-            tint: "#fde9d6",
-          },
-          {
-            label: "Rank",
-            title: "Options that fit, ranked",
-            text: "Packaging and transport that can't fit are dropped; the rest are ranked by the customer's priority.",
-            tile: "wide",
-            tint: "#e7ebf1",
-            chip: { label: "Box space, simulated", value: "−72%" },
-          },
-          {
-            label: "Explain",
-            title: "The reasons, shown",
-            text: "Each pick shows why it was chosen, so counter staff can check it and override it.",
-            tint: "#ffffff",
-          },
-        ],
-      },
-      builtTitleAccent: ["one", "hackathon"],
+          title: "A site that makes the case.",
+          titleAccent: ["makes", "the", "case"],
+          intro: "After the hackathon I rebuilt Paagi as a product site for shippers: it names the problem, shows the rule and lets them run their own numbers.",
+          steps: [
+            {
+              label: "Promise",
+              title: "Lead with the promise",
+              text: "The homepage opens on the brand's line, a parcel at the door and three reasons to try it.",
+              image: "/assets/paagi/mock-laptop-home.webp",
+              alt: "A laptop showing Paagi's homepage: \"Packaging couldn't get any better. Until it does.\" over a parcel handed over at a front door, with Try the demo and See how it works",
+              fit: "mockup",
+              place: { width: "min(104%, max(340px, 42vw))", left: "auto", top: "auto", right: "-2%", bottom: "-2%" },
+              tile: "wide",
+              tint: "#e7ebf1",
+              chip: { label: "Pages", value: "5" },
+            },
+            {
+              label: "Compare",
+              title: "Habit against fit",
+              text: "One toggle swaps the stock box for a fitted one and shows empty space, cardboard and postage drop.",
+              image: "/assets/paagi/mock-phone-fit.webp",
+              alt: "A phone showing the homepage's comparison set to Sized by Paagi: the kettle in a box sized to it, with empty space at 28%, cardboard at 58% and postage near ₱640",
+              fit: "mockup",
+              place: { width: "min(56%, max(180px, 15vw))", left: "50%", top: "0", transform: "translateX(-50%)" },
+              tint: "#ffffff",
+              chip: { label: "Empty space, simulated", value: "28%" },
+            },
+            {
+              label: "Explain",
+              title: "The rule, step by step",
+              text: "How it works sizes the kettle's box in four steps: the item, its padding, the round-up and the billed weight.",
+              image: "/assets/paagi/mock-phone-boxsize.webp",
+              alt: "A phone showing How a box gets its size: the kettle at 22 by 16 by 24 cm, 24 by 18 by 26 cm with padding, and 25 by 20 by 30 cm rounded up",
+              fit: "mockup",
+              place: { width: "min(56%, max(180px, 15vw))", left: "50%", top: "0", transform: "translateX(-50%)" },
+              tint: "#fde9d6",
+              chip: { label: "Fitted box", value: "25 × 20 × 30 cm" },
+            },
+            {
+              label: "Estimate",
+              title: "Their volume, their numbers",
+              text: "A calculator applies the simulation's average postage cut to a shipper's own volume, and says plainly that it's an estimate.",
+              image: "/assets/paagi/mock-tablet-impact.webp",
+              alt: "A tablet showing the postage calculator: 1,000 parcels a month at ₱1,690 average postage, an estimated ₱1,047,800 saved a month",
+              fit: "mockup",
+              place: { width: "min(104%, max(340px, 42vw))", left: "auto", top: "auto", right: "-2%", bottom: "-2%" },
+              tile: "wide",
+              tint: "#ffffff",
+              chip: { label: "Estimate, 1,000 parcels a month", value: "≈₱1.05M" },
+            },
+          ],
+        },
+      ],
+      builtTitleAccent: ["rebuilt"],
       builtTheme: {
         background: "#0a1a2b",
         ink: "#ffffff",
@@ -1876,7 +2032,7 @@ const projects = [
       outcome: {
         headline: "Hackathon champion, then a pitch to Gothong Southern.",
         titleAccent: ["champion"],
-        text: "Gothong Southern's CTO invited me, the only team member invited, to present Paagi to the company's IT and R&D teams. The demo detects one trained item and shows placeholder packaging figures, so the savings come from simulation, not shipments.",
+        text: "Gothong Southern's CTO invited me, the only team member invited, to present Paagi to the company's IT and R&D teams. Since then it has a product site, a working browser demo and a 41-second film. It hasn't shipped real parcels, so the savings below come from simulation, not shipments.",
         noteLabel: "how the savings were simulated",
         impactsLabel: "In a 1,000-item simulation",
         impacts: [
@@ -1894,9 +2050,21 @@ const projects = [
             },
           },
           {
+            value: "−42%",
+            label: "cardboard used, as the boxes shrink to the item",
+            tone: "ink",
+            chart: {
+              caption: "Cardboard used, stock boxes = 100%",
+              summary: "Cardboard used: 100% with stock boxes, 58% with boxes sized to the item.",
+              groups: [
+                { label: "Stock boxes", values: [100], text: ["100%"] },
+                { label: "Fitted", values: [58], text: ["58%"], on: true },
+              ],
+            },
+          },
+          {
             value: "₱1M",
             label: "less postage per 1,000 parcels, at PHLPost's rates",
-            tone: "ink",
             // the evidence's 62% cut, about ₱1,050 a parcel, puts stock-box
             // postage near ₱1,690 and fitted-box postage near ₱640
             chart: {
@@ -1930,6 +2098,8 @@ const projects = [
         "Decision-logic design",
         "Computer vision integration",
         "Angular · Django",
+        "Product site design",
+        "Motion design · Remotion",
         "Simulation and estimation",
         "Pitching",
       ],
@@ -2878,11 +3048,451 @@ const projects = [
       ctaText: "Turn scattered replies into a dashboard that updates itself.",
     },
     services: ["workflow-automation", "data-reporting"],
+    next: "keep-calm-rsvp",
+  },
+  {
+    slug: "keep-calm-rsvp",
+    index: "07",
+    title: "Keep Calm RSVP",
+    category: "applications",
+    tags: ["React", "TypeScript", "Supabase", "PostgreSQL", "Row-level security", "Vercel", "UI design"],
+    // Feeds the hero figures strip (highlights.js).
+    sector: "Events",
+    featured: false,
+    stage: "Live · party on Dec 6, 2026",
+    stageKind: "live",
+    // One-off event, so no monthly figure for the hero total.
+    hoursSavedPerMonth: null,
+    // Both from how the site is built (supabase/schema.sql): pg_cron checks
+    // every minute and draws once the deadline has passed; my_giftee()
+    // returns only the viewer's own pair.
+    highlights: [
+      { value: "≤ 1 min", label: "From RSVP deadline to names drawn" },
+      { value: "0", label: "People who see every Secret Santa pair" },
+    ],
+    // 16:7 artwork for the /work card: the site's Keep Calm posters on its
+    // navy, snowy background.
+    cardArt: "/assets/keep-calm-rsvp/card.webp",
+    tagline: "A Christmas party RSVP that also runs the Secret Santa, styled like a 2011 Tumblr.",
+    summary:
+      "Guests RSVP, get a poster and post a wishlist; Secret Santa draws itself when RSVP closes.",
+    // Three short lines for the case study's "at a glance" row.
+    glance: {
+      problem: "One party, four questions: who's coming, as what, wanting what, and buying for whom.",
+      built: "A blog-styled RSVP site with wishlists, a host page and a Secret Santa that draws itself.",
+      result: "RSVP closed on its deadline and the dashboard opened, with no draw for the host to run by hand.",
+    },
+    subtitle:
+      "An RSVP, wishlist and Secret Santa site for a 2011-themed Christmas party.",
+    facts: {
+      role: "Visual direction · design · full-stack build",
+      stack: "React · TypeScript · Supabase · Vercel",
+      timeline: "Nov–Dec 2026, Cebu",
+    },
+    links: [
+      {
+        label: "visit the live site",
+        href: "https://miles-rsvp-one.vercel.app/",
+        note: "Signed-out visitors see the event page only. Guest names, wishlists and the draw stay behind each guest's email login.",
+      },
+    ],
+    overview:
+      "The host was planning a Christmas party with a theme, \"Our Culture, Your Costume\": come as your favourite 2010 to 2013 self. Guests needed to RSVP, settle on a costume, share what they'd like as a gift and be given someone to buy for. I proposed a visual direction styled after a 2011 Tumblr blog, then designed and built the site that does all four, with the Secret Santa drawn by the database the moment RSVP closes.",
+    problem:
+      "A themed party puts four questions to every guest: are you coming, what are you wearing, what do you want, and who are you buying for. In a group chat the answers get buried, and a Secret Santa drawn from a hat needs everyone in one room and someone trusted to keep the list.",
+    users:
+      "Party guests replying from their phones, most of them from a Messenger link, and one host running the event.",
+    contribution: {
+      text: "I did it on my own, from the look book to the database rules.",
+      items: [
+        "Wrote a 13-page visual direction proposal: a 2011 Tumblr dashboard as the concept, five colours, four typefaces, eight motifs and mockups of every key screen",
+        "Designed the site from it: every page a blog post, the RSVP an \"ask\", headcount as notes, wishes as Polaroids and the Secret Santa as sealed fan mail",
+        "Built the front end in React and TypeScript with plain CSS and design tokens, phone first, with snowfall turned off for reduced motion",
+        "Set up sign-in with a 6-digit email code instead of passwords, sent through a Gmail sender because a vercel.app address can't carry email records",
+        "Made the RSVP: going or not, a costume, the line for a personal Keep Calm poster and a note to the host, editable until the deadline",
+        "Built the wishlist (up to five gifts each, with price, link and note), the dashboard and a search across everyone's wishes",
+        "Wrote the Supabase schema: 7 tables, 15 row-level security policies, a trigger that caps wishes at five and one that clears the draw if the host reopens RSVP",
+        "Made the Secret Santa a single random loop drawn by pg_cron a minute after the deadline, where each guest can read only their own giftee",
+        "Built the host page: event settings, draw or redraw, the guest table with removal, and a CSV copy for Google Sheets",
+        "Added a preview mode that runs on sample guests in the browser with the same privacy rules, so the site could be shown before the database existed",
+      ],
+    },
+    // The template shows the first three, each with its one-line payoff.
+    decisions: [
+      {
+        title: "Let the deadline draw the names",
+        body: "Nobody has to remember to run the draw. A database job checks every minute and, once RSVP closes, draws one random loop through everyone who's going: each guest gives once, receives once, and never draws themselves.",
+        payoff: "No hat, no slips of paper, no one holding the list.",
+        // the draw as the schema sets it up
+        visual: {
+          kind: "rows",
+          title: "secret santa · the draw",
+          rows: [
+            ["runs", "a minute after the deadline"],
+            ["shape", "one closed loop"],
+            ["draws themselves", "nobody"],
+            ["host reopens RSVP", "draw cleared, redrawn later"],
+          ],
+          summary: "everyone gives once, gets once",
+        },
+      },
+      {
+        title: "Privacy in the database, not the page",
+        body: "Who sees what is enforced by row-level security in Supabase, so it holds even if someone opens the browser's tools. Emails and notes stay between a guest and the host, wishlists open when RSVP closes, and the pairs stay hidden from everyone.",
+        payoff: "Even the host can't peek.",
+        // the privacy table from the site's architecture notes
+        visual: {
+          kind: "rows",
+          title: "who sees what · row-level security",
+          rows: [
+            ["names, RSVPs, costumes", "every guest"],
+            ["emails, notes to the host", "you and the host"],
+            ["wishlists", "everyone, once RSVP closes"],
+            ["your giftee", "only you"],
+          ],
+          summary: "15 policies across 7 tables",
+        },
+      },
+      {
+        title: "A code in your inbox, not a password",
+        body: "Guests and the host sign in the same way: type an email, then a 6-digit code that works once and expires after an hour. The first sign-in asks for the name everyone sees, and the phone stays signed in after that.",
+        payoff: "Nothing to forget, nothing to reset.",
+        visual: {
+          kind: "rows",
+          title: "log in · email code",
+          rows: [
+            ["password", "none"],
+            ["code", "6 digits, works once"],
+            ["expires", "after an hour"],
+            ["first time", "pick your display name"],
+          ],
+          summary: "guests and the host, same door",
+        },
+      },
+      {
+        title: "2011 outside, 2026 inside",
+        body: "The look borrows the era's layout, notes and tags but keeps its own crown and poster, and uses one nostalgic touch per screen. Underneath it's fast on mobile data, with big tap targets, readable contrast and a deadline that's always in view.",
+        payoff: "Styled like 2011, works like now.",
+      },
+      {
+        title: "Every yes comes back as a poster",
+        body: "The RSVP ends with a personal Keep Calm poster in the guest's own line and name, made to screenshot for a story.",
+        payoff: "Saying yes spreads the invite.",
+      },
+    ],
+    evidence: [
+      {
+        kind: "milestone",
+        text: "Visual direction proposal (draft 01) dated November 25, 2026; the RSVP closed on Saturday, November 28 at 11:59 PM.",
+      },
+      {
+        kind: "implemented",
+        text: "Live on Vercel with Supabase: email-code sign-in, RSVPs, wishlists, the dashboard and the host page.",
+      },
+      {
+        kind: "implemented",
+        text: "Secret Santa is drawn by a pg_cron job a minute after the deadline, as one random loop; a guest can read only their own giftee.",
+      },
+      {
+        kind: "implemented",
+        text: "Privacy is enforced in the database by 15 row-level security policies, and preview mode follows the same rules with sample guests.",
+      },
+    ],
+    limitations:
+      "It's built for one private party with one host. Sign-in needs an email inbox, which suits friends but adds a step for anyone who rarely checks theirs. The party songs are commercial recordings, fine for a private site but not for a public one.",
+    nextSteps:
+      "After the party: the headcount and how guests used the wishlists. The site can be reused for another event by changing the settings on the host page and clearing the guests.",
+    story: {
+      kpis: [
+        { value: "≤ 1 min", label: "From the RSVP deadline to Secret Santa drawn" },
+        { value: "0", label: "People who can see every pair, the host included" },
+        { value: "15", label: "Database rules deciding who sees what" },
+      ],
+      context: {
+        text: "The host wanted a Christmas party with a 2011 theme, \"Our Culture, Your Costume\", and needed RSVPs, costumes, wishlists and a Secret Santa sorted before the night. I proposed a look styled after a Tumblr blog from that era, then built the site guests used to say yes and draw names.",
+        audience: "Party guests replying from their phones, mostly from a Messenger link, and one host running the event.",
+      },
+      ownership: {
+        summary: "Solo, from the look book to the draw.",
+        phases: [
+          { label: "Direction", mine: true, text: "A 13-page look book" },
+          { label: "Design", mine: true, text: "Every page a blog post" },
+          { label: "Front end", mine: true, text: "React and TypeScript" },
+          { label: "Backend", mine: true, text: "Supabase rules and the draw" },
+          { label: "Launch", mine: true, text: "Vercel and email codes" },
+        ],
+      },
+      flow: {
+        kind: "features",
+        items: [
+          { title: "Ask", body: "Going or not, a costume from the era, a poster line and a note to the host." },
+          { title: "Poster", body: "Every yes returns a personal Keep Calm poster, ready for a story." },
+          { title: "Wish", body: "Up to five gifts as Polaroids, opened to everyone when RSVP closes." },
+          { title: "Draw", body: "A minute after the deadline, each guest gets sealed fan mail with their giftee." },
+        ],
+      },
+      decisionsHeadline: "Three calls that kept the party fair, and easy.",
+      // The deck. The site's own pieces on its navy, snowy background: the
+      // Keep Calm poster, a Polaroid and a phone on the poster screen, built
+      // from the site's fonts and real screens (sample guests). The caption
+      // sits on the plain navy to the left.
+      cover: {
+        layout: "overlay",
+        caption: true,
+        background: "#2E3F55",
+        text: "#FAF6EE",
+        highlight: "#E2B33C",
+        font: "'Josefin Sans', sans-serif",
+        kicker: "RSVP + Secret Santa · Christmas party, Cebu",
+        lines: ["Keep Calm", "RSVP"],
+        tagline: "Reblog the merry.",
+        accent: ["merry"],
+        image: {
+          src: "/assets/keep-calm-rsvp/cover-posters.webp",
+          alt: "A red Keep Calm and Merry Christmas poster taped to a navy, snowy background beside a Polaroid of fairy lights captioned karaoke night and a phone showing a guest's personal poster, Keep Calm and YOLO Responsibly",
+        },
+        // the poster and phone kept to the right on narrower wide screens,
+        // the phone on phones; no tint, as the left of the image is plain navy
+        focus: "100% center",
+        focusMobile: "84% center",
+        wash: "transparent",
+        washMobile: "transparent",
+        stack: true,
+      },
+      overview: {
+        background: "#FAF6EE",
+        ink: "#2E3F55",
+        muted: "#7a7f88",
+        accent: "#C8102E",
+        font: "'Josefin Sans', sans-serif",
+        thumb: "card",
+        lead: "Keep Calm RSVP is a Christmas party site styled like a 2011 Tumblr blog,",
+        rest: "where guests RSVP, get a personal poster and post a wishlist, and the Secret Santa draws itself when RSVP closes.",
+        meta: [
+          ["Client", "Private Christmas party"],
+          ["Year", "2026"],
+          ["Platform", "Web, phone first"],
+          ["Role", "Designer & developer"],
+        ],
+        tags: ["Visual direction", "UI design", "React", "Supabase", "Row-level security", "Vercel"],
+      },
+      why: {
+        background: "#2E3F55",
+        ink: "#ffffff",
+        muted: "#c9d2de",
+        accent: "#E2B33C",
+        font: "'Josefin Sans', sans-serif",
+        titleStyle: "plain",
+        // the ask form behind, the Secret Santa reveal in front (sample guests)
+        image: {
+          src: "/assets/keep-calm-rsvp/phones-why.webp",
+          alt: "Two phones showing the site: the RSVP form asking 'Ask me anything. Well, mostly: are you coming?' with Going selected and poster lines to pick, and the Secret Santa reveal, 'Your manito / manita is Nico!', with his costume and wishlist",
+          float: true,
+        },
+        lines: ["Why a", "party site?"],
+        subhead: "Because a group chat can't keep a secret.",
+        text: "Every guest had four things to answer: are you coming, what are you wearing, what do you want, and who are you buying for. In a group chat the answers get buried, and a Secret Santa drawn from a hat needs everyone in one room. The site keeps all four behind one link, and keeps the draw secret.",
+        points: [
+          {
+            value: "1",
+            unit: "link",
+            title: "Everything in one place",
+            text: "RSVP, costume, poster, wishlist and Secret Santa, from the link in the group chat.",
+          },
+          {
+            value: "0",
+            unit: "peeking",
+            title: "A draw nobody can see",
+            text: "Each guest sees only their own giftee. The host can't see the pairs either.",
+          },
+          {
+            value: "5",
+            unit: "wishes each",
+            title: "Gifts people want",
+            text: "Polaroid wishes with a price and a link, opened to everyone when RSVP closes.",
+          },
+        ],
+      },
+      // Two slides, like RCL: the guest's side up to the deadline, then what
+      // the deadline unlocks. Screens from the site's preview mode, with its
+      // sample guests, in device frames sized like RCL's mockups.
+      journey: [
+        {
+          label: "the guest's side",
+          theme: {
+            background: "#FAF6EE",
+            ink: "#2E3F55",
+            muted: "#6b6f78",
+            accent: "#C8102E",
+            font: "'Josefin Sans', sans-serif",
+            plain: true,
+          },
+          title: "From the link to a yes.",
+          titleAccent: ["yes"],
+          intro: "Most guests open the link from Messenger, so phones come first: sign in with an email code, send an ask, get a poster back, then leave a wishlist.",
+          steps: [
+            {
+              label: "Land",
+              title: "A blog you RSVP to",
+              text: "The invite is a pinned post: the Keep Calm poster, a countdown to the deadline, and where and when with one tap to Maps or an address to copy for the driver.",
+              image: "/assets/keep-calm-rsvp/mock-laptop-home.webp",
+              alt: "A laptop showing the site's home page: the red Keep Calm and Merry Christmas poster, Our Culture, Your Costume, a countdown badge, where and when with Maps and calendar buttons, and now-playing and who's-going widgets",
+              fit: "mockup",
+              place: { width: "min(104%, max(340px, 42vw))", left: "auto", top: "auto", right: "-2%", bottom: "-2%" },
+              tile: "wide",
+              tint: "#e8ecf2",
+              chip: { label: "RSVP closes in", value: "2d 05h" },
+            },
+            {
+              label: "Ask",
+              title: "The RSVP is an ask",
+              text: "Going or not, a costume from 2010 to 2013, the line for your poster and a note to the host. It can change until the deadline.",
+              image: "/assets/keep-calm-rsvp/mock-phone-ask.webp",
+              alt: "A phone showing the RSVP form, Ask me anything: Going selected, a costume field, era inspiration and poster lines such as and Sing karaoke and and YOLO responsibly",
+              fit: "mockup",
+              place: { width: "min(56%, max(180px, 15vw))", left: "50%", top: "0", transform: "translateX(-50%)" },
+              tint: "#fbe3e6",
+              chip: { label: "Required", value: "Going or not" },
+            },
+            {
+              label: "Poster",
+              title: "A poster back",
+              text: "Every yes returns a personal Keep Calm poster in the guest's line and name, made to screenshot for a story.",
+              image: "/assets/keep-calm-rsvp/mock-phone-poster.webp",
+              alt: "A phone showing Like a boss. You're note #4. Here's your poster: a gold Keep Calm and YOLO Responsibly poster signed Paolo, Dec 2026, with buttons to copy the invite link and make a wishlist",
+              fit: "mockup",
+              place: { width: "min(56%, max(180px, 15vw))", left: "50%", top: "0", transform: "translateX(-50%)" },
+              tint: "#f6ecd0",
+              chip: { label: "Each yes is a note", value: "♥ #4" },
+            },
+            {
+              label: "Wish",
+              title: "Wishes as Polaroids",
+              text: "Up to five gifts, each with a price and an optional link. Everyone else sees them once RSVP closes.",
+              image: "/assets/keep-calm-rsvp/mock-tablet-wishlist.webp",
+              alt: "A tablet showing Dear Santa, a wishlist of three Polaroids taped to kraft paper, a Polaroid film pack, an owl necklace and anything mint, with a space to add a wish",
+              fit: "mockup",
+              place: { width: "min(104%, max(340px, 42vw))", left: "auto", top: "auto", right: "-2%", bottom: "-2%" },
+              tile: "wide",
+              tint: "#efe6d6",
+              chip: { label: "Wishes each", value: "Up to 5" },
+            },
+          ],
+        },
+        {
+          label: "after RSVP closes",
+          theme: {
+            background: "#eef1f5",
+            ink: "#2E3F55",
+            muted: "#5f6878",
+            accent: "#C8102E",
+            font: "'Josefin Sans', sans-serif",
+            plain: true,
+          },
+          title: "The deadline does the rest.",
+          titleAccent: ["deadline"],
+          intro: "A minute after RSVP closes, the database draws the Secret Santa. Wishlists open to everyone, and each guest gets fan mail only they can open.",
+          steps: [
+            {
+              label: "Plan",
+              title: "One page after the yes",
+              text: "Gift budget, venue contribution and headcount, your giftee pinned on top, and everyone's wishlists with a search.",
+              image: "/assets/keep-calm-rsvp/mock-laptop-dashboard.webp",
+              alt: "A laptop showing The Dashboard: a ₱500 gift budget, venue contribution to be announced, 8 going, Your giftee, only you see this, Rica wants a tote bag and a matcha set, and everyone's wishlists below",
+              fit: "mockup",
+              place: { width: "min(104%, max(340px, 42vw))", left: "auto", top: "auto", right: "-2%", bottom: "-2%" },
+              tile: "wide",
+              tint: "#ffffff",
+              chip: { label: "Gift budget", value: "₱500" },
+            },
+            {
+              label: "Seal",
+              title: "Fan mail, sealed",
+              text: "Each confirmed guest gets one new message, sealed with the crown in red wax.",
+              image: "/assets/keep-calm-rsvp/mock-phone-sealed.webp",
+              alt: "A phone showing RSVP closed, You have 1 new message: an envelope sealed with a red crown and a Break the seal button",
+              fit: "mockup",
+              place: { width: "min(56%, max(180px, 15vw))", left: "50%", top: "0", transform: "translateX(-50%)" },
+              tint: "#e3e8ef",
+              chip: { label: "Only you can open it", value: "1 new message" },
+            },
+            {
+              label: "Reveal",
+              title: "Your manito or manita",
+              text: "Their name, costume and wishlist, with the budget. The pairs never show anywhere else, not even to the host.",
+              image: "/assets/keep-calm-rsvp/mock-phone-reveal.webp",
+              alt: "A phone showing Your manito / manita is Nico!, coming as Harlem Shake, still mid-shake, with his wishlist and a Keep calm and shop early button",
+              fit: "mockup",
+              place: { width: "min(56%, max(180px, 15vw))", left: "50%", top: "0", transform: "translateX(-50%)" },
+              tint: "#fbe3e6",
+              chip: { label: "Sees every pair", value: "Nobody" },
+            },
+            {
+              label: "Host",
+              title: "The host's controls",
+              text: "Date, deadline, budget and how guests pay, a draw or redraw by hand if needed, the guest table and a CSV copy for Sheets.",
+              image: "/assets/keep-calm-rsvp/mock-tablet-host.webp",
+              alt: "A tablet showing Blog settings: the party date, RSVP deadline, start and end times, gift budget, venue contribution and how guests pay, and a Secret Santa panel with a Draw now button",
+              fit: "mockup",
+              place: { width: "min(104%, max(340px, 42vw))", left: "auto", top: "auto", right: "-2%", bottom: "-2%" },
+              tile: "wide",
+              tint: "#f6ecd0",
+              chip: { label: "Draws itself", value: "1 min after" },
+            },
+          ],
+        },
+      ],
+      builtTitleAccent: ["Solo"],
+      builtTheme: {
+        background: "#1f2c3d",
+        ink: "#FAF6EE",
+        muted: "#b8c2cf",
+        accent: "#E2B33C",
+        font: "'Josefin Sans', sans-serif",
+        plain: true,
+      },
+      outcomeTheme: {
+        background: "#FAF6EE",
+        ink: "#2E3F55",
+        muted: "#6b6f78",
+        accent: "#C8102E",
+        font: "'Josefin Sans', sans-serif",
+        plain: true,
+      },
+      outcome: {
+        status: "Christmas party · Dec 6, 2026",
+        headline: "A party site that runs itself after the yes.",
+        titleAccent: ["runs", "itself"],
+        text: "RSVP closed on Saturday, November 28 at 11:59 PM. From there the site needs nothing from the host: the database draws the Secret Santa, wishlists open to everyone and each guest's fan mail unlocks. The party is on December 6 at Atmosphere Sports Bar & KTV in Cebu.",
+      },
+      closing: {
+        background: "#C8102E",
+        ink: "#ffffff",
+        muted: "#ffe3e7",
+        // the button is white text on the accent, so navy, not white
+        accent: "#2E3F55",
+        font: "'Josefin Sans', sans-serif",
+        title: "Need something like this?",
+        cta: "tell me about it",
+        text: "Give your event a site guests actually want to open.",
+      },
+      skills: [
+        "Visual direction",
+        "UI design",
+        "React",
+        "TypeScript",
+        "Supabase",
+        "Row-level security",
+        "Postgres functions & cron",
+      ],
+      ctaText: "Give your event a site guests actually want to open.",
+    },
+    services: ["business-applications"],
     next: "lead-follow-up-reminder",
   },
   {
     slug: "lead-follow-up-reminder",
-    index: "07",
+    index: "08",
     title: "Lead Follow-up Reminder",
     category: "automation",
     // Also listed under these filters (the card shows only the primary).
@@ -3282,7 +3892,7 @@ const projects = [
   },
   {
     slug: "hubspot-crm",
-    index: "08",
+    index: "09",
     title: "HubSpot CRM",
     category: "data-reporting",
     // Also listed under these filters (the card shows only the primary).
@@ -3696,7 +4306,7 @@ const projects = [
   },
   {
     slug: "portfolio-terminal-agent",
-    index: "09",
+    index: "10",
     title: "Portfolio Terminal Agent",
     category: "automation",
     // Also listed under these filters (the card shows only the primary).
@@ -3724,7 +4334,7 @@ const projects = [
       "A retro terminal that answers visitors' questions about my work through an n8n RAG agent.",
     // Three short lines for the case study's "at a glance" row.
     glance: {
-      problem: "A visitor's one question, buried across ten case studies and a résumé.",
+      problem: "A visitor's one question, buried across eleven case studies and a résumé.",
       built: "A terminal on the home page: built-in answers first, an n8n agent for the rest.",
       result: "Live on this site: 20 topics and 14 commands answer offline; the rest goes to the agent.",
     },
@@ -3858,7 +4468,7 @@ const projects = [
         { value: "0", label: "Agent credentials sent to the browser" },
       ],
       context: {
-        text: "A recruiter or client usually wants to know one thing: has she done what I need? Answering it meant reading through ten case studies and the résumé. A terminal they can ask turns that search into a sentence.",
+        text: "A recruiter or client usually wants to know one thing: has she done what I need? Answering it meant reading through eleven case studies and the résumé. A terminal they can ask turns that search into a sentence.",
         audience: "Recruiters and potential clients visiting the portfolio.",
       },
       ownership: {
@@ -3938,7 +4548,7 @@ const projects = [
         },
         lines: ["Why a", "terminal?"],
         subhead: "Because recruiters have one question, buried across pages.",
-        text: "Has she done the thing I need? Answering it meant reading through ten case studies and the résumé. A terminal they can just ask turns that search into a sentence.",
+        text: "Has she done the thing I need? Answering it meant reading through eleven case studies and the résumé. A terminal they can just ask turns that search into a sentence.",
         points: [
           {
             value: "20",
@@ -4058,7 +4668,7 @@ const projects = [
   },
   {
     slug: "qa-test-automation",
-    index: "10",
+    index: "11",
     title: "End-to-End Test Automation",
     category: "automation",
     tags: ["Cypress", "JavaScript", "Mocha", "Page Object Model", "Regression testing"],
