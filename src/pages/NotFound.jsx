@@ -1,14 +1,13 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import Logotype from "../components/Logotype.jsx";
 import "./NotFound.css";
+import usePageMeta from "../hooks/usePageMeta.js";
 
 function NotFound() {
   const [glitchKey, setGlitchKey] = useState(0);
 
-  useEffect(() => {
-    document.title = "emyeeeel — 404";
-  }, []);
+  usePageMeta({ title: "Page not found — Amiel Catado (emyeeeel)", noindex: true });
 
   return (
     <div className="not-found">

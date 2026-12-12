@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import aboutFacets from "../data/aboutFacets.js";
 import "./AboutCanvas.css";
+import usePageMeta from "../hooks/usePageMeta.js";
 
 const CANVAS_WIDTH = 2400;
 const CANVAS_HEIGHT = 1600;
@@ -172,9 +173,11 @@ function CanvasImage({ src, alt }) {
 }
 
 function AboutCanvasPage() {
-  useEffect(() => {
-    document.title = "emyeeeel — about";
-  }, []);
+  usePageMeta({
+    title: "About Mary Amiel Riva Catado — Amiel Catado (emyeeeel)",
+    description:
+      "About Mary Amiel Riva Catado (Amiel Catado): computer science graduate of the University of San Jose–Recoletos, triple major in AI, web and mobile development, and a software developer in Cebu, Philippines.",
+  });
 
   // Photos start unplaced; the layout below measures the screen, a card
   // and the heading, then rings the photos around the heading.

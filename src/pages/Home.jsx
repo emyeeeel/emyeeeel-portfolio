@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import usePageMeta from "../hooks/usePageMeta.js";
 import Hero from "../components/Hero.jsx";
 import WorkTransition from "../components/WorkTransition.jsx";
 import WorkStack from "../components/WorkStack.jsx";
@@ -12,9 +12,11 @@ import projects from "../data/projects.js";
 const featuredProjects = projects.filter((project) => project.featured);
 
 function Home() {
-  useEffect(() => {
-    document.title = "emyeeeel — software development & business automation";
-  }, []);
+  usePageMeta({
+    title: "Amiel Catado (emyeeeel) — Software Developer & Automation, Cebu",
+    description:
+      "Amiel Catado (Mary Amiel Riva Catado), a freelance software developer and AI automation specialist in Cebu, Philippines. Web apps, workflow automation with n8n, HubSpot CRM clean-up and reporting.",
+  });
 
   return (
     <>

@@ -118,7 +118,7 @@ function FooterCard() {
         </Link>
 
         <div className="footer__bottom">
-          <span>© {year} emyeeeel. All rights reserved.</span>
+          <span>© {year} Mary Amiel Riva Catado (emyeeeel). All rights reserved.</span>
           <span className="footer__time">
             {cebuTime} in Cebu · GMT+8
           </span>

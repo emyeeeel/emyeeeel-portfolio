@@ -1,20 +1,21 @@
-import { useEffect } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import services, { SERVICE_ALIASES } from "../data/services.js";
 import projects from "../data/projects.js";
 import WorkCard from "../components/WorkCard.jsx";
 import Reveal from "../components/Reveal.jsx";
 import "./ServiceDetail.css";
+import usePageMeta from "../hooks/usePageMeta.js";
 
 function ServiceDetail() {
   const { slug } = useParams();
   const service = services.find((s) => s.slug === slug);
 
-  useEffect(() => {
-    if (service) {
-      document.title = `emyeeeel — ${service.title}`;
-    }
-  }, [service]);
+  usePageMeta({
+    title: service ? `${service.title} in Cebu, Philippines — Amiel Catado` : null,
+    description: service
+      ? `${service.title} by Amiel Catado, freelance developer in Cebu, Philippines, working remotely. ${service.need} Tools: ${service.tools.join(", ")}.`
+      : null,
+  });
 
   if (!service) {
     const alias = SERVICE_ALIASES[slug];

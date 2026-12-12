@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import projects, { CATEGORIES, inCategory } from "../data/projects.js";
 import WorkCard from "../components/WorkCard.jsx";
 import Reveal from "../components/Reveal.jsx";
 import "../components/WorkIndex.css";
 import "./WorkIndex.css";
+import usePageMeta from "../hooks/usePageMeta.js";
 
 function WorkIndexPage() {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -12,9 +13,11 @@ function WorkIndexPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const activeTag = searchParams.get("tag");
 
-  useEffect(() => {
-    document.title = "emyeeeel — work";
-  }, []);
+  usePageMeta({
+    title: "Work & Case Studies — Amiel Catado (emyeeeel)",
+    description:
+      "Case studies by Amiel Catado: web and mobile apps, internal tools, AI projects, workflow automation and CRM reporting, with the problem, the build and the results.",
+  });
 
   const filtered = useMemo(
     () =>

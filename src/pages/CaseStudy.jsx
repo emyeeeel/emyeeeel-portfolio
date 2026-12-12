@@ -7,6 +7,7 @@ import ScreenTour from "../components/ScreenTour.jsx";
 import Lightbox from "../components/Lightbox.jsx";
 import CaseTemplate from "../components/CaseTemplate.jsx";
 import "./CaseStudy.css";
+import usePageMeta from "../hooks/usePageMeta.js";
 
 const CATEGORY_LABELS = Object.fromEntries(CATEGORIES.map((c) => [c.key, c.label]));
 
@@ -231,9 +232,12 @@ function CaseStudy() {
   const sections = project ? buildSections(project) : [];
   const activeSection = useActiveSection(sections.map((s) => s.id));
 
-  useEffect(() => {
-    if (project) document.title = `emyeeeel — ${project.title}`;
-  }, [project]);
+  usePageMeta({
+    title: project ? `${project.title} Case Study — Amiel Catado (emyeeeel)` : null,
+    description: project
+      ? `${project.tagline} A case study by Amiel Catado${project.tags?.length ? `: ${project.tags.slice(0, 4).join(", ")}` : ""}.`
+      : null,
+  });
 
   if (!project) {
     const alias = PROJECT_ALIASES[slug];
